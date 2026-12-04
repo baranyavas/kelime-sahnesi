@@ -1,244 +1,1083 @@
 /*
- * KELİME SAHNESİ — soru seti
+ * KELİME SAHNESİ — zorlu soru seti
+ *
+ * Bölüm 1–3: DeepSeek
+ * Bölüm 4–8: Claude
  *
  * Her bölümde 4'ten 10'a kadar her harf uzunluğundan İKİŞER kelime vardır.
  * Toplam 14 soru, harf başına 100 puan, maksimum 9.800 puan.
- * Sorular ve sıra sabittir; aynı bölümü seçen herkes aynı sahneye çıkar.
+ * "hints" alanındaki iki ipucu oyun içinde sırayla açılabilir; puanı etkilemez.
  */
 window.KELIME_SAHNESI = {
-  version: "1.0.0",
-  config: {
-    mainSeconds: 240,        // 5 dakikalık versiyon için 300 yapabilirsiniz.
-    answerSeconds: 30,
-    pointsPerLetter: 100,
-    questionsPerEpisode: 14
+  "version": "2.0.0",
+  "config": {
+    "mainSeconds": 240,
+    "answerSeconds": 30,
+    "pointsPerLetter": 100,
+    "questionsPerEpisode": 14
   },
-  episodes: [
+  "episodes": [
     {
-      id: 1,
-      title: "Bölüm 1",
-      questions: [
+      "id": 1,
+      "title": "Bölüm 1",
+      "creator": "DeepSeek",
+      "questions": [
         {
-          category: "Doğa",
-          clue: "Gövdesi toprağa kök salar, dalları gökyüzüne uzanır; meyve ve gölge sunar.",
-          answer: "AĞAÇ"
+          "category": "Kavram",
+          "clue": "Yersiz, saçma söz.",
+          "hints": [
+            "Boşuna söylenmiş.",
+            "Saçmalık."
+          ],
+          "answer": "ABES"
         },
         {
-          category: "Mutfak",
-          clue: "Kırmızı ya da yeşil kabuğuyla dalından koparılan, çıtır çıtır meyve.",
-          answer: "ELMA"
+          "category": "Kavram",
+          "clue": "Verilen söz; antlaşma.",
+          "hints": [
+            "Ahde vefa.",
+            "Sözünde durmak için verilen."
+          ],
+          "answer": "AHİT"
         },
         {
-          category: "Edebiyat",
-          clue: "Raflarda sıralanır; sayfaları çevrildikçe başka dünyaların kapısını aralar.",
-          answer: "KİTAP"
+          "category": "Günlük",
+          "clue": "Yakın dost.",
+          "hints": [
+            "Can ciğer arkadaş.",
+            "Sırdaş."
+          ],
+          "answer": "AHBAP"
         },
         {
-          category: "Hayvanlar",
-          clue: "Kurnazlığıyla ün salmış, kabarık kuyruklu orman sakini.",
-          answer: "TİLKİ"
+          "category": "Kavram",
+          "clue": "Bir şeyin karşılığı.",
+          "hints": [
+            "Ödenen fiyat.",
+            "Bir fedakârlığın karşılığı."
+          ],
+          "answer": "BEDEL"
         },
         {
-          category: "Mutfak",
-          clue: "Dalında yeşil veya siyah olgunlaşır; sıkıldığında yağ verir, kahvaltıya tat katar.",
-          answer: "ZEYTİN"
+          "category": "Edebiyat",
+          "clue": "Eski dilde kuş yuvası.",
+          "hints": [
+            "Dalda kurulur.",
+            "Şairin gönlündeki kuş yuvası."
+          ],
+          "answer": "AŞİYAN"
         },
         {
-          category: "Giyim",
-          clue: "Gömleğin yakasında düğümlenen, takım elbiseyi tamamlayan kumaş şerit.",
-          answer: "KRAVAT"
+          "category": "Kavram",
+          "clue": "Suçsuz bulunma; aklanma.",
+          "hints": [
+            "Mahkemenin aklanma kararı.",
+            "Suçsuzluk hükmü."
+          ],
+          "answer": "BERAAT"
         },
         {
-          category: "Doğa",
-          clue: "Tırtıldan doğar; renkli kanatlarıyla çiçekten çiçeğe konar.",
-          answer: "KELEBEK"
+          "category": "Kavram",
+          "clue": "İki sözün birbirini tutmaması.",
+          "hints": [
+            "Tutarsızlık.",
+            "Mantıkta paradoks."
+          ],
+          "answer": "ÇELİŞKİ"
         },
         {
-          category: "Günlük",
-          clue: "Kapıyı açan küçük metal parça; kaybolunca bütün evi aratır.",
-          answer: "ANAHTAR"
+          "category": "Kavram",
+          "clue": "Anlayış; kavrayış.",
+          "hints": [
+            "İnce sezgi.",
+            "Bir işi kavrayıp yürütme gücü."
+          ],
+          "answer": "DİRAYET"
         },
         {
-          category: "Ev",
-          clue: "Dört ayağı ve bir sırtı var; oturmak için kullanılır.",
-          answer: "SANDALYE"
+          "category": "Kavram",
+          "clue": "Hak etme.",
+          "hints": [
+            "Emeğinin karşılığı.",
+            "Hak edenin hâli."
+          ],
+          "answer": "İSTİHKAK"
         },
         {
-          category: "Gezi",
-          clue: "Sınırı geçerken kimliğinin yol arkadaşı olan belge.",
-          answer: "PASAPORT"
+          "category": "Kavram",
+          "clue": "Birinin zayıflığından yararlanma.",
+          "hints": [
+            "Sömürme.",
+            "Emek sömürüsü."
+          ],
+          "answer": "İSTİSMAR"
         },
         {
-          category: "Kültür",
-          clue: "Raflarında binlerce kitabın sessizce beklediği bilgi evi.",
-          answer: "KÜTÜPHANE"
+          "category": "Kavram",
+          "clue": "Üzülmüş; duygulanmış.",
+          "hints": [
+            "İçi burkulmuş.",
+            "Teessür duyan."
+          ],
+          "answer": "MÜTEESSİR"
         },
         {
-          category: "Bilim",
-          clue: "Gözle görülemeyeni büyüten, minik dünyalara açılan kapı.",
-          answer: "MİKROSKOP"
+          "category": "Kavram",
+          "clue": "İlişki, bağ; vesile.",
+          "hints": [
+            "Dolaylı ilgi.",
+            "Bir şeyin sebebiyle."
+          ],
+          "answer": "MÜNASEBET"
         },
         {
-          category: "Hayvanlar",
-          clue: "Sırtındaki eviyle ağır ağır yol alan, sabırlı sürüngen.",
-          answer: "KAPLUMBAĞA"
+          "category": "Tarih",
+          "clue": "Egemenliğin halka ait olduğu yönetim.",
+          "hints": [
+            "29 Ekim 1923.",
+            "Atatürk’ün emaneti."
+          ],
+          "answer": "CUMHURİYET"
         },
         {
-          category: "Kavram",
-          clue: "Üzerine düşeni yapma ve yaptıklarının sonucunu üstlenme hali.",
-          answer: "SORUMLULUK"
+          "category": "Tarih",
+          "clue": "Beşiktaş’taki tarihî saray.",
+          "hints": [
+            "Saatleri 9’u 5 geçiyor.",
+            "Boğaz kıyısında, deniz doldurularak yapılan bahçe."
+          ],
+          "answer": "DOLMABAHÇE"
         }
       ]
     },
     {
-      id: 2,
-      title: "Bölüm 2",
-      questions: [
+      "id": 2,
+      "title": "Bölüm 2",
+      "creator": "DeepSeek",
+      "questions": [
         {
-          category: "Eğitim",
-          clue: "Sınıfta belirli bir konuya ayrılan öğrenme saati.",
-          answer: "DERS"
+          "category": "Bilim",
+          "clue": "Sesin geri dönüşü; yankı.",
+          "hints": [
+            "Dağda bağırınca duyulur.",
+            "Echo."
+          ],
+          "answer": "AKİS"
         },
         {
-          category: "Kavram",
-          clue: "Yarının daha güzel olacağına dair içte taşınan inanç.",
-          answer: "UMUT"
+          "category": "Edebiyat",
+          "clue": "Eski dilde şarap.",
+          "hints": [
+            "Kadehte sunulur.",
+            "Divan şiirinde sunulan içki."
+          ],
+          "answer": "BADE"
         },
         {
-          category: "Doğa",
-          clue: "Sabah ufukta doğar, gün boyu gökyüzünü ısıtır, akşam batıda vedalaşır.",
-          answer: "GÜNEŞ"
+          "category": "Günlük",
+          "clue": "Yüz, sima.",
+          "hints": [
+            "Aynada görünür.",
+            "İnsanın dış yüzü."
+          ],
+          "answer": "ÇEHRE"
         },
         {
-          category: "Müzik",
-          clue: "Pop, rock veya klasik gibi türleri olan; söz ve notadan oluşan müzik parçası.",
-          answer: "ŞARKI"
+          "category": "Kavram",
+          "clue": "Eski dilde iç, gönül.",
+          "hints": [
+            "İçte olan.",
+            "Derinliğine inmek."
+          ],
+          "answer": "DERUN"
         },
         {
-          category: "Hayvanlar",
-          clue: "Keskin gözleriyle yüksekten avını izleyen, gökyüzünün güçlü kuşu.",
-          answer: "KARTAL"
+          "category": "Edebiyat",
+          "clue": "Aklını yitirmiş; meczup.",
+          "hints": [
+            "Leyla ile Mecnun’un hâli.",
+            "Deli."
+          ],
+          "answer": "DİVANE"
         },
         {
-          category: "Edebiyat",
-          clue: "Gerçeküstü olaylarla süslenen, halkın inandığı eski anlatı.",
-          answer: "EFSANE"
+          "category": "Tarih",
+          "clue": "Eski dilde büyükler, ileri gelenler.",
+          "hints": [
+            "Toplumun önde gelenleri.",
+            "Sözü dinlenen kişiler."
+          ],
+          "answer": "EKABİR"
         },
         {
-          category: "Teknoloji",
-          clue: "Uzaktaki bir sesi kulağına getiren, cebinden ayırmadığın cihaz.",
-          answer: "TELEFON"
+          "category": "Kavram",
+          "clue": "Yeterlik; ustalık belgesi.",
+          "hints": [
+            "Sürücü belgesi.",
+            "Bir işi yapabilme yeterliliği."
+          ],
+          "answer": "EHLİYET"
         },
         {
-          category: "Sanat",
-          clue: "Perde açılır, oyuncular sahnede başka bir hayatı canlandırır.",
-          answer: "TİYATRO"
+          "category": "Kavram",
+          "clue": "Hakkından vazgeçme.",
+          "hints": [
+            "Fedakârlık.",
+            "Vazgeçme; el çekme."
+          ],
+          "answer": "FERAGAT"
         },
         {
-          category: "Mutfak",
-          clue: "Günün ilk sofrası; çay, peynir ve sıcak ekmek kokusuyla başlar.",
-          answer: "KAHVALTI"
+          "category": "Günlük",
+          "clue": "Danışma; görüş alma.",
+          "hints": [
+            "Akıl danışmak.",
+            "Bir konuda fikir sorma."
+          ],
+          "answer": "İSTİŞARE"
         },
         {
-          category: "Bilim",
-          clue: "Gökyüzünü yakınlaştıran, yıldızların peşine düşen optik alet.",
-          answer: "TELESKOP"
+          "category": "Günlük",
+          "clue": "Karışma; el atma.",
+          "hints": [
+            "İşe karışma.",
+            "Doktorun ameliyatı."
+          ],
+          "answer": "MÜDAHALE"
         },
         {
-          category: "Ev",
-          clue: "Soğuk gecelerde üstüne sarıldığın yumuşak örtü.",
-          answer: "BATTANİYE"
+          "category": "Bilim",
+          "clue": "Dayanma gücü; direnç.",
+          "hints": [
+            "Fizikte direnç.",
+            "Maddenin kopmaya karşı koyması."
+          ],
+          "answer": "MUKAVEMET"
         },
         {
-          category: "Doğa",
-          clue: "Yağmur bitince gökyüzünde beliren, yedi renkli köprü.",
-          answer: "GÖKKUŞAĞI"
+          "category": "Kültür",
+          "clue": "Uygarlık.",
+          "hints": [
+            "İnsanlığın ilerleme düzeyi.",
+            "Şehir hayatının getirdiği düzen."
+          ],
+          "answer": "MEDENİYET"
         },
         {
-          category: "Teknoloji",
-          clue: "Ekranı, klavyesi ve belleğiyle işleri kolaylaştıran elektronik makine.",
-          answer: "BİLGİSAYAR"
+          "category": "Sanat",
+          "clue": "Deklanşöre basan meslek.",
+          "hints": [
+            "Vesikalık çeker.",
+            "“Gülümseyin!” der."
+          ],
+          "answer": "FOTOĞRAFÇI"
         },
         {
-          category: "Kültür",
-          clue: "Pul, kart veya sanat eseri gibi parçaları bir araya getirerek oluşturulan özel birikim.",
-          answer: "KOLEKSİYON"
+          "category": "Gezi",
+          "clue": "Uçakların kalkıp indiği büyük alan.",
+          "hints": [
+            "Terminali vardır.",
+            "Pist."
+          ],
+          "answer": "HAVALİMANI"
         }
       ]
     },
     {
-      id: 3,
-      title: "Bölüm 3",
-      questions: [
+      "id": 3,
+      "title": "Bölüm 3",
+      "creator": "DeepSeek",
+      "questions": [
         {
-          category: "Ev",
-          clue: "Bir mekâna girmek için açılan, menteşelerle tutturulmuş kanat.",
-          answer: "KAPI"
+          "category": "Edebiyat",
+          "clue": "Eski dilde içki ve sohbet meclisi.",
+          "hints": [
+            "Sazlı sözlü gece.",
+            "Divan şiirinde ezel meclisi."
+          ],
+          "answer": "BEZM"
         },
         {
-          category: "Ulaşım",
-          clue: "Denizde yol alan, gövdesinin büyük kısmı suyun içinde kalan taşıt.",
-          answer: "GEMİ"
+          "category": "Kavram",
+          "clue": "Eziyet, sıkıntı.",
+          "hints": [
+            "Sıkıntı çekmek.",
+            "Vefanın zıddı."
+          ],
+          "answer": "CEFA"
         },
         {
-          category: "Günlük",
-          clue: "Ucu kâğıda değdiğinde düşünceleri iz bırakarak anlatan araç.",
-          answer: "KALEM"
+          "category": "Edebiyat",
+          "clue": "Büyü, sihir.",
+          "hints": [
+            "Büyülü söz.",
+            "Sihirli hâl."
+          ],
+          "answer": "EFSUN"
         },
         {
-          category: "Mimari",
-          clue: "İki yakayı birbirine bağlayan, ayakları suya değen yapı.",
-          answer: "KÖPRÜ"
+          "category": "Kavram",
+          "clue": "Eski dilde düşünceler.",
+          "hints": [
+            "Halkın fikirleri.",
+            "Fikirler."
+          ],
+          "answer": "EFKÂR"
         },
         {
-          category: "Eğitim",
-          clue: "Çizgili sayfaları, notları ve karalamaları saklayan kâğıt yoldaş.",
-          answer: "DEFTER"
+          "category": "Kavram",
+          "clue": "Kaygı, tasa.",
+          "hints": [
+            "İç sıkıntısı.",
+            "Telaş."
+          ],
+          "answer": "ENDİŞE"
         },
         {
-          category: "Teknoloji",
-          clue: "Parmak uçlarının harfler ve tuşlarla buluştuğu giriş aracı.",
-          answer: "KLAVYE"
+          "category": "Kavram",
+          "clue": "Çaba; çalışıp didinme.",
+          "hints": [
+            "Çalışkanlık.",
+            "Azim."
+          ],
+          "answer": "GAYRET"
         },
         {
-          category: "Mutfak",
-          clue: "Kırmızı kabuğu, sulu içiyle salataların ve yemeklerin başrolü.",
-          answer: "DOMATES"
+          "category": "Kavram",
+          "clue": "Anlayış; sezgi gücü.",
+          "hints": [
+            "Zeki olma.",
+            "İnce kavrayış."
+          ],
+          "answer": "FERASET"
         },
         {
-          category: "Eğitim",
-          clue: "Sıraların ardında öğrenmenin heyecanını yaşayan kişi.",
-          answer: "ÖĞRENCİ"
+          "category": "Kavram",
+          "clue": "Gerçek; doğru olan.",
+          "hints": [
+            "Yalanın zıddı.",
+            "Gerçeğin ta kendisi."
+          ],
+          "answer": "HAKİKAT"
         },
         {
-          category: "Giyim",
-          clue: "Belden aşağı giyilen, iki bacağı ayrı saran giysi.",
-          answer: "PANTOLON"
+          "category": "Kavram",
+          "clue": "Eksiksiz, kusursuz.",
+          "hints": [
+            "Tam not.",
+            "En iyi."
+          ],
+          "answer": "MÜKEMMEL"
         },
         {
-          category: "Doğa",
-          clue: "Bulutlardan yere düşen elektrik boşalması; gök gürültüsünün yoldaşı.",
-          answer: "YILDIRIM"
+          "category": "Günlük",
+          "clue": "Başvuru.",
+          "hints": [
+            "Resmî dilekçe.",
+            "Bir yere başvurmak."
+          ],
+          "answer": "MÜRACAAT"
         },
         {
-          category: "Mutfak",
-          clue: "Turuncu kabuğu kolayca soyulan, dilim dilim tatlı bir kış meyvesi.",
-          answer: "MANDALİNA"
+          "category": "Kavram",
+          "clue": "İçtenlik.",
+          "hints": [
+            "Yapmacıksız dostluk.",
+            "Senli benli olmak."
+          ],
+          "answer": "SAMİMİYET"
         },
         {
-          category: "Hayvanlar",
-          clue: "İlkbaharda geri dönen, çatal kuyruklu göçmen kuş.",
-          answer: "KIRLANGIÇ"
+          "category": "Günlük",
+          "clue": "Çok sayıda insan yığını.",
+          "hints": [
+            "İğne atsan yere düşmez.",
+            "Tenha olmayan yer."
+          ],
+          "answer": "KALABALIK"
         },
         {
-          category: "Teknoloji",
-          clue: "Oturma odasının köşesinde, dünyayı ekrana getiren kutu.",
-          answer: "TELEVİZYON"
+          "category": "Ulaşım",
+          "clue": "Dikine kalkan hava aracı.",
+          "hints": [
+            "Pervaneli.",
+            "Hava ambulansı."
+          ],
+          "answer": "HELİKOPTER"
         },
         {
-          category: "Gezi",
-          clue: "Uçakların kalktığı, yolcuların bavullarıyla acele ettiği büyük alan.",
-          answer: "HAVALİMANI"
+          "category": "Hayvanlar",
+          "clue": "Sırtında kabuk taşıyan sürüngen.",
+          "hints": [
+            "Tavşanla yarışan.",
+            "Caretta caretta."
+          ],
+          "answer": "KAPLUMBAĞA"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Bölüm 4",
+      "creator": "Claude",
+      "questions": [
+        {
+          "category": "Tarih",
+          "clue": "Eski dilde savaş.",
+          "hints": [
+            "Kılıç kalkan.",
+            "Yiğitlik."
+          ],
+          "answer": "CENG"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Eski dilde göz.",
+          "hints": [
+            "Gören organ.",
+            "Divan şiirinde sevgilinin gözü."
+          ],
+          "answer": "DİDE"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Ayrılık.",
+          "hints": [
+            "Hicran.",
+            "Vuslatın zıddı."
+          ],
+          "answer": "FİRAK"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Eski dilde şüphe.",
+          "hints": [
+            "Kuşku.",
+            "İçe düşen kuşku."
+          ],
+          "answer": "GÜMAN"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Dolaşık, karışık.",
+          "hints": [
+            "Çözülmesi zor.",
+            "Düğüm gibi."
+          ],
+          "answer": "GİRİFT"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Yabancı yer; sıladan uzaklık.",
+          "hints": [
+            "Hasret çekmek.",
+            "Sıladan uzakta olma."
+          ],
+          "answer": "GURBET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Yurt sevgisi; gayret.",
+          "hints": [
+            "Millî duygu.",
+            "Yurtseverlik."
+          ],
+          "answer": "HAMİYET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Coşku; iç titremesi.",
+          "hints": [
+            "Sevinç veya korku.",
+            "Ajitasyon."
+          ],
+          "answer": "HEYECAN"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Yazı yazmaya yarayan sıvı.",
+          "hints": [
+            "Kalemin içinde.",
+            "Dolma kalem."
+          ],
+          "answer": "MÜREKKEP"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Yiğitlik; insanlık.",
+          "hints": [
+            "Erdem.",
+            "Mertlik."
+          ],
+          "answer": "MÜRÜVVET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Teşekkür borçlu.",
+          "hints": [
+            "Gönül borcu.",
+            "Şükran duyan."
+          ],
+          "answer": "MİNNETTAR"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Anlaşma; uygunluk.",
+          "hints": [
+            "İki tarafın uzlaşması.",
+            "Uzlaşma."
+          ],
+          "answer": "MUTABAKAT"
+        },
+        {
+          "category": "Gezi",
+          "clue": "Resimli, zarfsız gönderilen kart.",
+          "hints": [
+            "Tatil selamı.",
+            "Pul yapıştırılır."
+          ],
+          "answer": "KARTPOSTAL"
+        },
+        {
+          "category": "Kültür",
+          "clue": "Biriktirilmiş nesneler bütünü.",
+          "hints": [
+            "Pul, kart, para.",
+            "Biriktirme merakı."
+          ],
+          "answer": "KOLEKSİYON"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Bölüm 5",
+      "creator": "Claude",
+      "questions": [
+        {
+          "category": "Kavram",
+          "clue": "Terbiye; utanma.",
+          "hints": [
+            "Toplum içinde utanılacak şeyden kaçınma.",
+            "Hayâ."
+          ],
+          "answer": "EDEP"
+        },
+        {
+          "category": "Kavram",
+          "clue": "İstek; gerçekleşmesi beklenen.",
+          "hints": [
+            "Umutla arzu arası.",
+            "Bir şeyi elde etme hevesi."
+          ],
+          "answer": "EMEL"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Eski dilde kurtuluş.",
+          "hints": [
+            "Zor durumdan çıkma.",
+            "Kurtulma."
+          ],
+          "answer": "HALAS"
+        },
+        {
+          "category": "Sanat",
+          "clue": "Eski dilde süs; güzel görünüş.",
+          "hints": [
+            "Süsleme.",
+            "Yazı ve tezhip sanatı."
+          ],
+          "answer": "HİLYE"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Özlem.",
+          "hints": [
+            "Gurbet acısı.",
+            "Birine duyulan özlem."
+          ],
+          "answer": "HASRET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Bilgelik; derin anlayış.",
+          "hints": [
+            "Bilge olma.",
+            "Sorgulanamaz bilgelik."
+          ],
+          "answer": "HİKMET"
+        },
+        {
+          "category": "Sanat",
+          "clue": "Görkem, gösteriş.",
+          "hints": [
+            "Sarayların hâli.",
+            "Muhteşemlik."
+          ],
+          "answer": "İHTİŞAM"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Ayrıcalık.",
+          "hints": [
+            "Başkalarına tanınmayan hak.",
+            "Seçkinlik."
+          ],
+          "answer": "İMTİYAZ"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Seçkin; istisna.",
+          "hints": [
+            "Herkes gibi olmayan.",
+            "Kuralın dışında."
+          ],
+          "answer": "MÜSTESNA"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Alçakgönüllü.",
+          "hints": [
+            "Burnu yere yakın.",
+            "Tevazu sahibi."
+          ],
+          "answer": "MÜTEVAZI"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Yüklenici; taahhüt eden.",
+          "hints": [
+            "İnşaatı alan.",
+            "Sözleşmeyle iş üstlenen."
+          ],
+          "answer": "MÜTEAHHİT"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Karşı çıkma; aykırı görüş.",
+          "hints": [
+            "İktidarın karşısı.",
+            "Muhalif olma."
+          ],
+          "answer": "MUHALEFET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Yazgı; alın yazısı.",
+          "hints": [
+            "Kader.",
+            "Değiştirilemez sanılan."
+          ],
+          "answer": "MUKADDERAT"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Kibirli; büyüklük taslayan.",
+          "hints": [
+            "Burnu Kafdağı’nda.",
+            "Tevazuun zıddı."
+          ],
+          "answer": "MÜTEKEBBİR"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Bölüm 6",
+      "creator": "Claude",
+      "questions": [
+        {
+          "category": "Kavram",
+          "clue": "Bir amaç uğruna gözden çıkarma.",
+          "hints": [
+            "Kurban.",
+            "Canını vermek."
+          ],
+          "answer": "FEDA"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Eski dilde güzellik.",
+          "hints": [
+            "Güzel yazı sanatının adında geçer.",
+            "Güzellik."
+          ],
+          "answer": "HÜSN"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Bilgelik; anlayış.",
+          "hints": [
+            "Marifet.",
+            "İnce bilgi."
+          ],
+          "answer": "İRFAN"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Eski, öncesiz.",
+          "hints": [
+            "Ezelî.",
+            "Çok eski dost."
+          ],
+          "answer": "KADİM"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Saygı.",
+          "hints": [
+            "Büyüklere gösterilir.",
+            "İzzet ve ikram."
+          ],
+          "answer": "HÜRMET"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Karşı çıkma; kabul etmeme.",
+          "hints": [
+            "Mahkemede karara karşı çıkma.",
+            "Ret."
+          ],
+          "answer": "İTİRAZ"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Erenlerin gösterdiği olağanüstü hâl.",
+          "hints": [
+            "Mucize gibi.",
+            "Evliyanın gösterdiği."
+          ],
+          "answer": "KERAMET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Üstünlük, ayrıcalık.",
+          "hints": [
+            "Fazilet.",
+            "Başkalarından iyi olma."
+          ],
+          "answer": "MEZİYET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Bağımsız; kendi başına.",
+          "hints": [
+            "Ayrı bir yapı.",
+            "Özerk."
+          ],
+          "answer": "MÜSTAKİL"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Görkemli, büyüleyici.",
+          "hints": [
+            "İhtişamlı.",
+            "Göz alıcı."
+          ],
+          "answer": "MUHTEŞEM"
+        },
+        {
+          "category": "Tarih",
+          "clue": "Çocuk eğitmeni; dadı.",
+          "hints": [
+            "Evde eğitim veren.",
+            "Evlat terbiye eden."
+          ],
+          "answer": "MÜREBBİYE"
+        },
+        {
+          "category": "Eğitim",
+          "clue": "İmla işaretlerini kullanma kuralları.",
+          "hints": [
+            "Virgül, nokta, soru işareti.",
+            "İmla."
+          ],
+          "answer": "NOKTALAMA"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Girişimci; atılım yapan.",
+          "hints": [
+            "İş kuran.",
+            "Cesur girişim."
+          ],
+          "answer": "MÜTEŞEBBİS"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Teşekkür eden; minnettar.",
+          "hints": [
+            "Gönül borçlusu.",
+            "Şükran duyan."
+          ],
+          "answer": "MÜTEŞEKKİR"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Bölüm 7",
+      "creator": "Claude",
+      "questions": [
+        {
+          "category": "Edebiyat",
+          "clue": "Divan şiirinde dünya nimetlerine aldırmayan tip.",
+          "hints": [
+            "Zahide karşıt.",
+            "Meyhane müdavimi."
+          ],
+          "answer": "RİND"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Eski dilde geçmiş.",
+          "hints": [
+            "Anıların zamanı.",
+            "Ati’nin zıddı."
+          ],
+          "answer": "MAZİ"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Olgun, yetkin.",
+          "hints": [
+            "Kemale ermek.",
+            "Eksiksiz."
+          ],
+          "answer": "KAMİL"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Eski dilde büyük.",
+          "hints": [
+            "Allahuekber’de geçer.",
+            "Küçüğün zıddı."
+          ],
+          "answer": "KEBİR"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Eski dilde kavram.",
+          "hints": [
+            "Manadan doğan.",
+            "Anlam."
+          ],
+          "answer": "MEFHUM"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Ölçüt; sınama taşı.",
+          "hints": [
+            "Altın ayarı.",
+            "Doğruluk ölçüsü."
+          ],
+          "answer": "MİHENK"
+        },
+        {
+          "category": "Kavram",
+          "clue": "İki yüzlü davranma; denge.",
+          "hints": [
+            "Görünüşte anlaşma.",
+            "Siyasi denge."
+          ],
+          "answer": "MUVAZAA"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Görüşme; iş görüşmesi.",
+          "hints": [
+            "İşe alım.",
+            "Adayla yüz yüze görüşme."
+          ],
+          "answer": "MÜLAKAT"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Saygıdeğer.",
+          "hints": [
+            "Hürmete layık.",
+            "Pek sayın."
+          ],
+          "answer": "MUHTEREM"
+        },
+        {
+          "category": "Spor",
+          "clue": "Güreşçi; güçlü kuvvetli.",
+          "hints": [
+            "Yağlı güreş.",
+            "Kırkpınar."
+          ],
+          "answer": "PEHLİVAN"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Orantılı; uygun.",
+          "hints": [
+            "Birbirine denk.",
+            "Ahenkli."
+          ],
+          "answer": "MÜTENASİP"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Coşkulu toplu gösteri.",
+          "hints": [
+            "Taraftar coşkusu.",
+            "Alkış, slogan."
+          ],
+          "answer": "TEZAHÜRAT"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Düşünür.",
+          "hints": [
+            "Fikir adamı.",
+            "Filozof."
+          ],
+          "answer": "MÜTEFEKKİR"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Alışılmışın çok üstü.",
+          "hints": [
+            "Sıra dışı.",
+            "Doğaüstü değil."
+          ],
+          "answer": "OLAĞANÜSTÜ"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Bölüm 8",
+      "creator": "Claude",
+      "questions": [
+        {
+          "category": "Müzik",
+          "clue": "Eski dilde ses, ezgi.",
+          "hints": [
+            "Bir makam adı.",
+            "Ney’in sesi."
+          ],
+          "answer": "NEVA"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Sözünde durma; bağlılık.",
+          "hints": [
+            "Ahde sadakat.",
+            "Sevenin bağlılığı."
+          ],
+          "answer": "VEFA"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Gizli anlam; simge.",
+          "hints": [
+            "Şifre gibi.",
+            "Remiz."
+          ],
+          "answer": "RUMUZ"
+        },
+        {
+          "category": "Sanat",
+          "clue": "Gösteriş; parıltı.",
+          "hints": [
+            "Görkem.",
+            "Işıltı."
+          ],
+          "answer": "ŞAŞAA"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Zorluk; güçlük.",
+          "hints": [
+            "Zor beğenen.",
+            "Çözülmesi zor."
+          ],
+          "answer": "MÜŞKÜL"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Tiksinme; kin.",
+          "hints": [
+            "Sevginin zıddı.",
+            "İğrenme."
+          ],
+          "answer": "NEFRET"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Üzüntü; esef.",
+          "hints": [
+            "Acıma duymak.",
+            "İçin sızlaması."
+          ],
+          "answer": "TEESSÜR"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Gönül alıcı güzel söz; övgü.",
+          "hints": [
+            "Birine hoş söz söylemek.",
+            "Övgü."
+          ],
+          "answer": "İLTİFAT"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Sahtekâr; usta görünen dolandırıcı.",
+          "hints": [
+            "Piyango satan.",
+            "Hilebaz."
+          ],
+          "answer": "ŞARLATAN"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Minnet sunma.",
+          "hints": [
+            "Sağ ol demek.",
+            "Şükran ifadesi."
+          ],
+          "answer": "TEŞEKKÜR"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Kimsesizlik.",
+          "hints": [
+            "Tek başına olma.",
+            "Issızlık."
+          ],
+          "answer": "YALNIZLIK"
+        },
+        {
+          "category": "Tarih",
+          "clue": "Halkın yönetimi.",
+          "hints": [
+            "Seçim.",
+            "Çoğunluk yönetimi."
+          ],
+          "answer": "DEMOKRASİ"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Üzerine düşeni yapma.",
+          "hints": [
+            "Sonuçları üstlenme.",
+            "Mesuliyet."
+          ],
+          "answer": "SORUMLULUK"
+        },
+        {
+          "category": "Bilim",
+          "clue": "Sıcaklık ölçer.",
+          "hints": [
+            "Ateş ölçer.",
+            "Cıvalı olanı vardı."
+          ],
+          "answer": "TERMOMETRE"
         }
       ]
     }

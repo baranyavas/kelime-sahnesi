@@ -42,7 +42,9 @@
     "Teknoloji": "#8fc5ff",
     "Sanat": "#e9a8ff",
     "Ulaşım": "#a7c9e5",
-    "Mimari": "#dcb98c"
+    "Mimari": "#dcb98c",
+    "Tarih": "#d7c08d",
+    "Spor": "#95d7a6"
   };
 
   const store = {
@@ -640,6 +642,7 @@
 
   function episodeCardHTML(episode) {
     const best = getBest(episode.id);
+    const creator = escapeHtml(episode.creator || "Set");
     const bestHtml = best
       ? `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v3.2a4 4 0 0 1-8 0V4Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 5H5.4v1.6A3.4 3.4 0 0 0 8.8 10M16 5h2.6v1.6a3.4 3.4 0 0 1-3.4 3.4M12 11.2V15m-3 5h6m-5-1.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Rekorun<strong>${formatScore(best.score)} · ${Number(best.correct) || 0}/${TOTAL_QUESTIONS}</strong></span>`
       : `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v3.2a4 4 0 0 1-8 0V4Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 5H5.4v1.6A3.4 3.4 0 0 0 8.8 10M16 5h2.6v1.6a3.4 3.4 0 0 1-3.4 3.4M12 11.2V15m-3 5h6m-5-1.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Henüz oynanmadı</span>`;
@@ -647,7 +650,7 @@
       <button class="episode-card" type="button" data-episode-id="${episode.id}" aria-label="${escapeHtml(episode.title)} sahnesini aç">
         <div class="episode-topline">
           <span class="episode-label">Bölüm ${String(episode.id).padStart(2, "0")}</span>
-          <span class="episode-badge">SABİT SET</span>
+          <span class="episode-badge" data-creator="${creator}" title="${creator} soru seti">${creator}</span>
         </div>
         <div class="episode-number">${String(episode.id).padStart(2, "0")}</div>
         <p class="episode-title">${escapeHtml(episode.title)}</p>
@@ -694,7 +697,7 @@
           <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.8 13h6.1L10 22l8.4-11.4h-6.2L13 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
         </span>
         <div>
-          <p class="challenge-kicker">Meydan okuma · ${escapeHtml(ep.title)}</p>
+          <p class="challenge-kicker">Meydan okuma · ${escapeHtml(ep.title)} · ${escapeHtml(ep.creator || "Set")}</p>
           <p class="challenge-text"><strong>${escapeHtml(challenge.name)}</strong>, bu bölümde <strong>${formatScore(challenge.score)}</strong> puan yaptı${correctText}. Aynı 14 soruyla karşılık ver.</p>
         </div>
       </div>
@@ -843,6 +846,10 @@
             <span class="rule-index">07</span>
             <div><h3>Ana süre biterse</h3><p>Ana süre, cevaplamadığın bir soruda tükenirse yalnızca o sorudaki kapalı harf değeri düşülür ve bölüm sona erer. Kalan sorular oynanmaz.</p></div>
           </li>
+          <li class="modal-rule-item">
+            <span class="rule-index">08</span>
+            <div><h3>Sunucu ipucu: 2 kademe</h3><p>Takıldığında <strong>İpucu Al</strong> düğmesiyle iki kademeli sunucu ipucu açabilirsin. İpuçları puanı etkilemez; ana süre işlemeye devam eder. Süreyi durdurduktan sonra, cevabını yazarken de kullanılabilir.</p></div>
+          </li>
         </ol>
         <div class="modal-example">
           <strong>Örnek:</strong> 8 harfli bir kelime 800 puan değerindedir. 2 harf alırsan kelimenin değeri 600 puana iner. Doğru bilirsen <strong>+600</strong>; yanlış bilirsen <strong>−600</strong> yazılır. Tüm harfleri açarsan <strong>0</strong> puanla sıradaki soruya geçilir.
@@ -870,7 +877,7 @@
       ? `<p class="modal-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v3.2a4 4 0 0 1-8 0V4Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 5H5.4v1.6A3.4 3.4 0 0 0 8.8 10M16 5h2.6v1.6a3.4 3.4 0 0 1-3.4 3.4M12 11.2V15m-3 5h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Bu bölümdeki rekorun <strong>${formatScore(best.score)}</strong> puan. Yeni bir gece, yeni bir şans.</span></p>`
       : "";
     const content = modalShell({
-      kicker: `Bölüm ${String(episode.id).padStart(2, "0")} · Sahne hazır`,
+      kicker: `Bölüm ${String(episode.id).padStart(2, "0")} · ${escapeHtml(episode.creator || "Set")} seti · Sahne hazır`,
       title: "Perde açılıyor.",
       lead: "Tek ana süre, 14 soru ve harf başına 100 puan. Hazırsan adını yaz ve sahneye çık.",
       body: `
@@ -892,6 +899,10 @@
           <div class="brief-rule"><strong>Süreyi durdur</strong><span>30 sn cevap süresi başlar; harf alınamaz.</span></div>
           <div class="brief-rule"><strong>Doğru bil</strong><span>Kapalı harf × 100 puan. Yanlışsa aynı değer ceza.</span></div>
         </div>
+        <p class="modal-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M12 10.5v5m0-8.2h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Takılırsan iki kademeli <strong>sunucu ipucu</strong> açabilirsin. Puanı etkilemez; süreyi durdurduktan sonra da kullanılabilir.</span>
+        </p>
         ${invite}
         ${bestNote}`,
       footer: `
@@ -1099,7 +1110,7 @@
     state.finishedReason = null;
     setScreen("game");
     setDocumentTitle(episode.title);
-    el.hudEpisode.textContent = `BÖLÜM ${episode.id}`;
+    el.hudEpisode.textContent = `BÖLÜM ${episode.id} · ${(episode.creator || "Set").toLocaleUpperCase("tr-TR")}`;
     el.scoreValue.textContent = "0";
     el.hudScore.classList.remove("is-negative", "is-up", "is-down");
     el.mainClock.textContent = formatClock(state.mainRemainingMs);
@@ -1208,6 +1219,8 @@
       word: question.answer,
       category: question.category,
       clue: question.clue,
+      hints: Array.isArray(question.hints) ? question.hints.filter(Boolean).slice(0, 2) : [],
+      hintsUsed: 0,
       length: question.answer.length,
       opened: new Set(),
       closed: question.answer.length,
@@ -1264,6 +1277,20 @@
         </div>
         <p class="slots-caption" id="slotsCaption"></p>
       </div>
+      ${active.hints.length ? `
+      <div class="hint-zone" id="hintZone">
+        <div class="hint-bar">
+          <div class="hint-label">
+            <span class="hint-kicker">Sunucu ipucu</span>
+            <small>Puanı etkilemez · 2 kademe</small>
+          </div>
+          <button class="hint-btn" id="hintBtn" type="button">
+            <span id="hintBtnText">İpucu al</span>
+            <span class="hint-count" id="hintRemaining">${active.hints.length}</span>
+          </button>
+        </div>
+        <div class="hint-list" id="hintList" hidden aria-live="polite"></div>
+      </div>` : ""}
       <div class="play-zone" id="playZone">
         <div class="play-actions">
           <button class="action-btn stop-btn" id="stopClockBtn" type="button">
@@ -1279,7 +1306,59 @@
       </div>`;
     $("#stopClockBtn", el.gameBoard).addEventListener("click", stopClock);
     $("#buyLetterBtn", el.gameBoard).addEventListener("click", buyLetter);
+    const hintButton = $("#hintBtn", el.gameBoard);
+    if (hintButton) hintButton.addEventListener("click", useHint);
     updateSlotsUI();
+    updateHintUI();
+  }
+
+  function useHint() {
+    const active = state.active;
+    if (!active || !["question", "answering"].includes(state.phase)) return;
+    if (active.hintsUsed >= active.hints.length) return;
+    const hintText = active.hints[active.hintsUsed];
+    active.hintsUsed += 1;
+    const list = $("#hintList", el.gameBoard);
+    if (list) {
+      const item = document.createElement("p");
+      item.className = "hint-line";
+      item.innerHTML = `<span class="hint-no">${active.hintsUsed}</span><span>${escapeHtml(hintText)}</span>`;
+      list.appendChild(item);
+      list.hidden = false;
+    }
+    updateHintUI();
+  }
+
+  function updateHintUI() {
+    const active = state.active;
+    const button = $("#hintBtn", el.gameBoard);
+    const remaining = $("#hintRemaining", el.gameBoard);
+    if (!active || !button) return;
+    const left = Math.max(0, active.hints.length - active.hintsUsed);
+    if (remaining) remaining.textContent = String(left);
+    const text = $("#hintBtnText", el.gameBoard);
+    if (!["question", "answering"].includes(state.phase)) {
+      button.disabled = true;
+      if (text) text.textContent = "İpuçları kapandı";
+      return;
+    }
+    if (left <= 0) {
+      button.disabled = true;
+      if (text) text.textContent = "İpuçları bitti";
+    } else {
+      button.disabled = false;
+      if (text) text.textContent = active.hintsUsed ? "Sonraki ipucu" : "İpucu al";
+    }
+  }
+
+  function lockHints() {
+    const button = $("#hintBtn", el.gameBoard);
+    if (!button) return;
+    button.disabled = true;
+    const text = $("#hintBtnText", el.gameBoard);
+    if (text) text.textContent = "İpuçları kapandı";
+    const remaining = $("#hintRemaining", el.gameBoard);
+    if (remaining) remaining.textContent = "0";
   }
 
   function updateSlotsUI() {
@@ -1378,6 +1457,7 @@
     revealAllSlots("is-allopen");
     updateHeadResult(0);
     updateSlotsCaption("Tüm harfler açıldı. Bu sorudan puan alınmıyor.");
+    lockHints();
     Sound.allopen();
     renderOutcome(result, { auto: true });
     updateLadder();
@@ -1538,6 +1618,7 @@
     state.phase = "verdict";
     updateMainClockState("paused");
     updateMainClockUI();
+    lockHints();
     if (input) input.blur();
 
     const correct = normalizeAnswer(guess) === normalizeAnswer(active.word);
@@ -1806,6 +1887,7 @@
     updateScoreUI(points);
     updateMainClockState("paused");
     updateMainClockUI();
+    lockHints();
     revealAllSlots("is-timeup");
     updateHeadResult(points);
     updateSlotsCaption("Ana süre bitti.");
@@ -1889,6 +1971,7 @@
     const finalResult = {
       episodeId: episode.id,
       episodeTitle: episode.title,
+      episodeCreator: episode.creator || "Set",
       playerName: state.playerName,
       score: state.score,
       correct,
@@ -2012,7 +2095,8 @@
   function renderResults(result) {
     const rank = rankFor(result.score);
     const challenge = state.challenge && state.challenge.episodeId === result.episodeId ? state.challenge : null;
-    const kicker = result.timeUp ? `${result.episodeTitle} · Ana süre bitti` : `${result.episodeTitle} · Perde kapandı`;
+    const creatorText = result.episodeCreator || episodeById(result.episodeId)?.creator || "Set";
+    const kicker = `${result.episodeTitle} · ${creatorText} seti · ${result.timeUp ? "Ana süre bitti" : "Perde kapandı"}`;
     const best = getBest(result.episodeId);
     const shareLabel = challenge ? "Rövanş linkini paylaş" : "Meydan okuma linkini paylaş";
     const recordBadge = result.isRecord
@@ -2106,7 +2190,7 @@
   function shareResult(result, isRematch = false) {
     if (!result) return;
     const url = buildChallengeUrl(result);
-    const text = `${isRematch ? "🔁 Rövanş" : "🎭 Meydan okuma"} · Kelime Sahnesi — ${result.episodeTitle}\n${result.playerName}: ${formatScore(result.score)} / ${formatScore(MAX_SCORE)} puan · ${result.correct}/${TOTAL_QUESTIONS} doğru\nAynı 14 soru, tek ${formatClock(MAIN_SECONDS * 1000)} ana süre. Sen de oyna:`;
+    const text = `${isRematch ? "🔁 Rövanş" : "🎭 Meydan okuma"} · Kelime Sahnesi — ${result.episodeTitle} (${result.episodeCreator || "Set"} seti)\n${result.playerName}: ${formatScore(result.score)} / ${formatScore(MAX_SCORE)} puan · ${result.correct}/${TOTAL_QUESTIONS} doğru\nAynı 14 soru, tek ${formatClock(MAIN_SECONDS * 1000)} ana süre. Sen de oyna:`;
     shareUrl({ title: `Kelime Sahnesi · ${result.episodeTitle}`, text, url });
   }
 

@@ -1,95 +1,77 @@
 # Kelime Sahnesi
 
-Uzaktan iki kişinin **aynı 14 soruyla** yarışabildiği, klasik TV kelime oyunu formatında bir web oyunu.
+İki kişinin aynı sorularla, ayrı ayrı oynayıp skorlarını karşılaştırdığı kelime oyunu.
 
-- **Site:** https://baranyavas.github.io/kelime-sahnesi/
-- **Bölüm sayısı:** 3
-- **Her bölüm:** 14 soru, 4:00 ana süre, 30 sn cevap süresi, maksimum 9.800 puan
-- **Sunucu gerekmez:** saf HTML/CSS/JavaScript. Skor karşılaştırması, sonuç ekranındaki bağlantıyla yapılır.
+**Canlı site:** https://baranyavas.github.io/kelime-sahnesi/
 
-## Nasıl oynanır?
+- **8 bölüm**, her bölümde **14 soru**
+- Her bölümde 4–10 harf arasında **ikişer kelime**
+- **4:00** ana süre, **30 sn** cevap süresi
+- Harf başına **100 puan**; bölüm maksimumu **9.800**
+- 1–3 **DeepSeek**, 4–8 **Claude** etiketli setler
+- Soru bankası zorluk için yenilendi: kısa ve sert ipuçları, eski/edebî Türkçe kelimeler
+- Her soruda **iki kademeli sunucu ipucu** var; puanı etkilemez
+
+## Kurallar
 
 1. Bir bölüm seç ve adını yaz.
 2. 14 soru için tek bir **4:00** ana süren başlar.
 3. Ana süre işlerken **Harf Al** ile kapalı bir harf açabilirsin. Her harf, o kelimenin değerinden **−100 puan** düşürür.
-4. Cevabı vereceğin zaman **Süreyi Durdur**. Ana süre durur ve **30 saniyelik** cevap süresi başlar. Bu sırada harf alınamaz.
-5. Doğru cevapta **kapalı harf sayısı × 100** puan kazanırsın.
-6. Tüm harfler açılırsa o soru **0 puanla** otomatik geçilir.
-7. Yanlış cevap veya 30 saniyede cevap verememe durumunda **kapalı harf sayısı × 100** puan toplam skordan düşülür. Skor eksiye düşebilir.
-8. Ana süre cevaplanmamış bir soruda biterse o sorunun kapalı harf değeri düşülür ve oyun biter.
+4. Cevap vereceğin zaman **Süreyi Durdur**. Ana süre durur, **30 saniyelik** cevap süresi başlar. Bu sırada harf alınamaz.
+5. **İpucu Al** ile iki kademeli sunucu ipucu açabilirsin. İpuçları ana süreyi durdurmaz, puanı etkilemez. Süreyi durdurduktan sonra da kullanılabilir.
+6. Doğru cevap: **kapalı harf sayısı × 100** puan.
+7. Tüm harfler açılırsa o soru **0 puanla** otomatik geçilir.
+8. Yanlış cevap veya 30 saniyede cevap verememe: **kapalı harf sayısı × 100** ceza. Skor eksiye düşebilir.
+9. Ana süre cevaplanmamış bir soruda biterse o sorunun kapalı harf değeri düşülür ve oyun biter.
 
-Her bölümde 4, 5, 6, 7, 8, 9 ve 10 harfli **ikişer** kelime vardır. Soru sırası ve harf açma sırası sabittir. Aynı bölümü seçen iki oyuncu tam olarak aynı soruları görür.
+Her bölümde aynı yapı vardır: 4, 5, 6, 7, 8, 9 ve 10 harfli **ikişer** kelime. Soru sırası ve harf açma sırası sabittir. Aynı bölümü seçen iki oyuncu birebir aynı soruları görür.
 
-## Arkadaşla oynama
+## İki kişi nasıl yarışır?
 
-1. İkiniz de aynı siteye girin.
-2. Aynı **Bölüm** numarasını seçin.
-3. Oyun bittikten sonra **Meydan okuma linkini paylaş** düğmesiyle bağlantıyı arkadaşınıza gönderin.
-4. Arkadaşınız linki açtığında aynı bölümü oynar ve sonuç ekranında iki skor karşılaştırılır.
-
-Bu, eşzamanlı/canlı bir sunucu değildir; herkes kendi tarayıcısında oynar. Karşılaştırma linkin içinde taşınır. Skorlar `localStorage` ile yalnızca kendi cihazında saklanır.
+- İkiniz de aynı bölümü seçin; biri diğerinden bağımsız oynayabilir.
+- Bölüm bitince **Meydan okuma linkini paylaş** düğmesini kullanın.
+- Arkadaşınız linki açtığında aynı bölümü oynar ve sonuç ekranında iki skor karşılaştırılır.
+- Skorlar cihazda `localStorage` ile saklanır; sunucu yoktur, karşılaştırma bağlantının içinde taşınır.
 
 ## Yerelde açma
-
-Klasörün içinde:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Sonra `http://localhost:4173` adresini aç.
+Sonra `http://localhost:4173`.
 
 ## Yayınlama
 
-Klasör tamamen statiktir. En kolay iki yol:
-
-### Netlify Drop
-
-1. <https://app.netlify.com/drop> adresini aç.
-2. `kelime-sahnesi` klasörünü sürükle-bırak.
-3. Verilen herkese açık adresi arkadaşınla paylaş.
-
-### GitHub Pages
-
-```bash
-git init -b main
-git add .
-git commit -m "Kelime Sahnesi"
-gh repo create kelime-sahnesi --public --source=. --push
-gh api --method POST repos/<kullanıcı>/kelime-sahnesi/pages \
-  --input - <<'JSON'
-{"source":{"branch":"main","path":"/"}}
-JSON
-```
-
-Birkaç dakika sonra `https://<kullanıcı>.github.io/kelime-sahnesi/` adresinde açılır.
+Site tamamen statiktir. GitHub Pages / Netlify Drop / herhangi bir statik hosting yeterlidir.
 
 ## Soruları düzenleme
 
-Tüm sorular `questions.js` içinde:
+Tüm sorular `questions.js` içindedir. Her soru şu yapıda:
 
 ```js
 {
-  category: "Mutfak",
-  clue: "Dalında yeşil veya siyah olgunlaşır...",
-  answer: "ZEYTİN"
+  "category": "Kavram",
+  "clue": "Yersiz, saçma söz.",
+  "hints": ["Boşuna söylenmiş.", "Saçmalık."],
+  "answer": "ABES"
 }
 ```
 
 Kurallar:
 
-- Cevaplar tek kelime olmalı, boşluk içermemeli.
-- Her bölümde 4–10 harf arasında **ikişer** cevap bulunmalı.
+- Cevap tek kelime olmalı, boşluk içermemeli.
+- Her bölümde 4–10 harf arasında **ikişer** cevap olmalı.
 - Aynı bölümde cevap tekrarı olmamalı.
-- Soru sırası uzunluklara göre artmalı (4,4,5,5,...,10,10).
-- Yeni bölüm eklerken `config.questionsPerEpisode` değerini ve bölüm sayısını güncelle.
+- Sorular uzunluk sırasına göre dizilmeli: 4,4,5,5,...,10,10.
+- `hints` en fazla iki metin içermeli; oyun bunları sırayla gösterir.
 
 **5 dakikalık versiyon:** `questions.js` içindeki `config.mainSeconds` değerini `240` yerine `300` yap.
 
 ## Dosyalar
 
-- `index.html` — sayfa iskeleti
-- `styles.css` — görsel stil
-- `questions.js` — 3 bölüm × 14 soru
-- `app.js` — oyun mantığı, süreler, puanlama, meydan okuma linkleri
-- `assets/fonts/` — Fraunces ve Manrope (Google Fonts, OFL)
+- `index.html` — sayfa
+- `styles.css` — sade mavi/sarı arayüz
+- `questions.js` — 8 bölüm × 14 soru
+- `app.js` — süre, puan, ipucu ve meydan okuma bağlantısı
+- `assets/fonts/` — Fraunces + Manrope (Google Fonts, OFL)
