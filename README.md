@@ -2,7 +2,7 @@
 
 Uzaktan iki kişinin **aynı 14 soruyla** yarışabildiği, klasik TV kelime oyunu formatında bir web oyunu.
 
-- **Site:** yayınlandıktan sonra buraya eklenecek
+- **Site:** https://baranyavas.github.io/kelime-sahnesi/
 - **Bölüm sayısı:** 3
 - **Her bölüm:** 14 soru, 4:00 ana süre, 30 sn cevap süresi, maksimum 9.800 puan
 - **Sunucu gerekmez:** saf HTML/CSS/JavaScript. Skor karşılaştırması, sonuç ekranındaki bağlantıyla yapılır.
