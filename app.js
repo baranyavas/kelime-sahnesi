@@ -18,6 +18,7 @@
   const POINTS_PER_LETTER = CFG.pointsPerLetter;
   const MAX_SCORE = EPISODES[0].questions.reduce((sum, q) => sum + q.answer.length * POINTS_PER_LETTER, 0);
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ASSET_VERSION = "20261205-2";
 
   const STORAGE = {
     name: "kelimeSahnesi.name.v1",
@@ -600,6 +601,7 @@
     const url = new URL(window.location.href);
     url.search = "";
     url.hash = "";
+    url.searchParams.set("v", ASSET_VERSION);
     url.searchParams.set("davet", encodeChallenge(payload));
     return url.href;
   }
