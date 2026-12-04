@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070d18">
+  <title>Kelime Sahnesi — Uzaktan Kelime Düellosu</title>
+  <meta name="description" content="14 soru, 4 dakika, tek sahne. Aynı bölümü seçin; aynı sorularla yarışın. Harf almanın bedeli 100 puan, erken durdurmanın ödülü yüksek skor.">
+  <meta property="og:title" content="Kelime Sahnesi — Uzaktan Kelime Düellosu">
+  <meta property="og:description" content="14 soru, 4 dakika. Aynı bölüm, aynı sorular. Harf al ya da durdur; sahne senin.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-atmosphere" aria-hidden="true">
+    <div class="atmosphere-glow"></div>
+    <div class="atmosphere-beam atmosphere-beam--a"></div>
+    <div class="atmosphere-beam atmosphere-beam--b"></div>
+    <div class="atmosphere-grid"></div>
+    <div class="atmosphere-grain"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <button class="brand" id="brandBtn" type="button" aria-label="Kelime Sahnesi ana sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M8 6v20M8 17l9-11M8 17l10 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 9v14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>
+      </span>
+      <span class="brand-type">KELİME <em>SAHNESİ</em></span>
+    </button>
+    <nav class="header-actions" aria-label="Site işlemleri">
+      <button class="icon-button" id="soundBtn" type="button" aria-label="Sesi kapat" aria-pressed="true" title="Ses">
+        <span class="sound-icon" data-sound-icon></span>
+      </button>
+      <button class="header-link" id="rulesBtn" type="button" aria-label="Nasıl oynanır?">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.7 9.2a2.5 2.5 0 1 1 3.3 2.37c-.65.25-1 .7-1 1.43v.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.8" r=".85" fill="currentColor"/></svg>
+        <span>Nasıl Oynanır?</span>
+      </button>
+      <button class="icon-button share-site" id="shareSiteBtn" type="button" aria-label="Siteyi paylaş" title="Siteyi paylaş">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8.7 7.3M12 4l3.3 3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12.5v5.7A1.8 1.8 0 0 0 7.8 20h8.4a1.8 1.8 0 0 0 1.8-1.8v-5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="screen screen-home is-active" id="screenHome" aria-label="Ana sayfa">
+      <div class="home-wrap">
+        <div id="challengeBanner" class="challenge-banner" hidden></div>
+
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> Uzaktan kelime düellosu</p>
+            <h1 id="heroTitle" class="hero-title">
+              <span class="title-line">KELİME</span>
+              <span class="title-line title-line--gold">SAHNESİ</span>
+            </h1>
+            <p class="hero-lead">14 kelime, tek 4 dakika. Harf almanın bedeli 100 puan; erken durdurup cevabı yazmak seni sahnenin yıldızı yapar.</p>
+            <div class="hero-facts" aria-label="Oyun bilgileri">
+              <div class="hero-fact"><strong>14</strong><span>soru</span></div>
+              <span class="fact-divider" aria-hidden="true"></span>
+              <div class="hero-fact"><strong>4:00</strong><span>ana süre</span></div>
+              <span class="fact-divider" aria-hidden="true"></span>
+              <div class="hero-fact"><strong>9.800</strong><span>maks. puan</span></div>
+            </div>
+            <div class="hero-note">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z" stroke="currentColor" stroke-width="1.3"/><path d="m8.2 12 2.5 2.5 5.2-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Aynı bölüm, aynı sorular, aynı harf sırası. İkiniz de eşit sahne görürsünüz.
+            </div>
+          </div>
+
+          <aside class="player-ticket" aria-labelledby="ticketTitle">
+            <div class="ticket-holes" aria-hidden="true"></div>
+            <div class="ticket-head">
+              <div>
+                <p class="ticket-kicker" id="ticketTitle">Yarışmacı kartı</p>
+                <p class="ticket-sub">Sahne adını yaz, bölümünü seç.</p>
+              </div>
+              <span class="ticket-stamp" aria-hidden="true">KS</span>
+            </div>
+            <div class="ticket-field">
+              <label for="playerNameHome">Sahne adın</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.2" r="3.2" stroke="currentColor" stroke-width="1.4"/><path d="M5.8 19c.6-3.3 2.9-5 6.2-5s5.6 1.7 6.2 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                <input id="playerNameHome" class="name-input" type="text" name="playerName" maxlength="22" autocomplete="nickname" placeholder="Örn. Baran" aria-describedby="nameHint">
+              </div>
+              <p class="field-hint" id="nameHint">Meydan okuma linkinde bu ad görünür.</p>
+            </div>
+            <div class="ticket-rule-grid">
+              <div class="ticket-rule"><span class="rule-glyph">−100</span><span>her harf<br><small>puan bedeli</small></span></div>
+              <div class="ticket-rule"><span class="rule-glyph">30″</span><span>cevap süresi<br><small>süre durunca</small></span></div>
+            </div>
+            <button class="ticket-cta" id="chooseEpisodeBtn" type="button">
+              <span>Bölüm seç</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="ticket-code" aria-hidden="true">KS · 14 SORU · 04:00 · 9800</p>
+          </aside>
+        </section>
+
+        <section class="episodes-section" id="episodesSection" aria-labelledby="episodesTitle">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Sahne programı</p>
+              <h2 id="episodesTitle">Bir bölüm seç</h2>
+            </div>
+            <p class="section-note">Her bölümde 4'ten 10'a kadar <strong>ikişer kelime</strong>. Aynı bölüm, herkese aynı 14 soru.</p>
+          </div>
+          <div class="episode-grid" id="episodeGrid"></div>
+        </section>
+
+        <section class="fair-stage" aria-labelledby="fairTitle">
+          <div class="fair-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 6 39 13v10c0 9.4-6.2 15.8-15 19-8.8-3.2-15-9.6-15-19V13L24 6Z" stroke="currentColor" stroke-width="1.4"/><path d="m16 24 5.2 5.2L32.5 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="fair-copy">
+            <p class="section-kicker">Eşit sahne kuralı</p>
+            <h2 id="fairTitle">Aynı yapı, aynı puan tavanı.</h2>
+            <p>Her bölüm 4, 5, 6, 7, 8, 9 ve 10 harfli ikişer kelimeden oluşur. Soru sırası ve harf açma sırası da sabittir; iki oyuncu da tam olarak aynı sahneyi oynar.</p>
+          </div>
+          <div class="length-ladder" aria-label="Her bölümdeki kelime uzunlukları">
+            <div class="length-chip"><span>4</span><small>×2</small></div>
+            <div class="length-chip"><span>5</span><small>×2</small></div>
+            <div class="length-chip"><span>6</span><small>×2</small></div>
+            <div class="length-chip"><span>7</span><small>×2</small></div>
+            <div class="length-chip"><span>8</span><small>×2</small></div>
+            <div class="length-chip"><span>9</span><small>×2</small></div>
+            <div class="length-chip"><span>10</span><small>×2</small></div>
+          </div>
+        </section>
+
+        <section class="duel-steps" aria-labelledby="duelTitle">
+          <div class="section-heading section-heading--compact">
+            <div>
+              <p class="section-kicker">Uzaktan düello</p>
+              <h2 id="duelTitle">Sıra beklemeden yarışın</h2>
+            </div>
+          </div>
+          <div class="step-grid">
+            <article class="step-card">
+              <span class="step-no">01</span>
+              <h3>Bölümü seç</h3>
+              <p>İkiniz de aynı bölüm numarasını oynayın. Sorular herkese sabit gelir.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-no">02</span>
+              <h3>Sahneye çık</h3>
+              <p>Harf al, süreyi durdur, cevabı yaz. İyi bir skorla perdeyi kapat.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-no">03</span>
+              <h3>Meydan oku</h3>
+              <p>Sonuç ekranındaki bağlantıyı gönder. Arkadaşın aynı sorularla cevap versin, skorlar karşılaşsın.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen screen-game" id="screenGame" aria-label="Oyun ekranı">
+      <header class="game-hud">
+        <button class="hud-exit" id="exitGameBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Çık</span>
+        </button>
+
+        <div class="hud-brand">
+          <span class="brand-mark brand-mark--small" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M8 6v20M8 17l9-11M8 17l10 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 9v14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>
+          </span>
+          <span class="hud-brand-text">KELİME <em>SAHNESİ</em></span>
+          <span class="hud-episode" id="hudEpisode">BÖLÜM 1</span>
+        </div>
+
+        <div class="hud-right">
+          <div class="main-clock" id="mainClockBox">
+            <span class="hud-label">ANA SÜRE</span>
+            <strong id="mainClock" class="clock-digits" role="timer" aria-label="Ana süre">04:00</strong>
+            <span class="clock-state is-running" id="mainClockState">İŞLİYOR</span>
+          </div>
+          <div class="hud-score" id="hudScore">
+            <span class="hud-label">PUAN</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <button class="icon-button hud-sound" id="soundBtnGame" type="button" aria-label="Sesi kapat" aria-pressed="true">
+            <span class="sound-icon" data-sound-icon></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="main-time-track" aria-hidden="true"><span id="mainTimeBar"></span></div>
+
+      <div class="game-subbar">
+        <div class="question-ladder" id="questionLadder" aria-hidden="true"></div>
+        <p class="game-progress-text" id="gameProgressText">Soru 1 / 14</p>
+      </div>
+
+      <main class="game-board" id="gameBoard"></main>
+
+      <div class="countdown-overlay" id="countdownOverlay" hidden aria-live="assertive">
+        <div class="countdown-inner">
+          <p class="countdown-kicker" id="countdownKicker">Bölüm 1</p>
+          <div class="countdown-number" id="countdownNumber">3</div>
+          <p class="countdown-sub">Sahne hazır. Nefes al.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-results" id="screenResults" aria-label="Sonuç ekranı">
+      <div class="results-wrap" id="resultsRoot"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--tiny" aria-hidden="true">K</span>
+      <span>Kelime Sahnesi</span>
+    </div>
+    <p>O eski kelime oyunu günlerine bir selam. Bağımsız bir hayran projesi; resmî bir yapım değildir.</p>
+    <div class="footer-links">
+      <button type="button" data-open-rules>Kurallar</button>
+      <span aria-hidden="true">·</span>
+      <span>Rekorlar bu cihazda saklanır.</span>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
