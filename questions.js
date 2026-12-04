@@ -111,7 +111,7 @@ window.KELIME_SAHNESI = {
         },
         {
           category: "Müzik",
-          clue: "Notaların söze dönüştüğü, kulağa hoş gelen ezgi.",
+          clue: "Pop, rock veya klasik gibi türleri olan; söz ve notadan oluşan müzik parçası.",
           answer: "ŞARKI"
         },
         {
@@ -161,7 +161,7 @@ window.KELIME_SAHNESI = {
         },
         {
           category: "Kültür",
-          clue: "Bir tema etrafında toplanan nesnelerin bütünü; pul, kart veya sanat eseri biriktirme.",
+          clue: "Pul, kart veya sanat eseri gibi parçaları bir araya getirerek oluşturulan özel birikim.",
           answer: "KOLEKSİYON"
         }
       ]
@@ -182,7 +182,7 @@ window.KELIME_SAHNESI = {
         },
         {
           category: "Günlük",
-          clue: "Mürekkeple buluştuğunda düşünceleri kâğıda taşıyan ince uzun araç.",
+          clue: "Ucu kâğıda değdiğinde düşünceleri iz bırakarak anlatan araç.",
           answer: "KALEM"
         },
         {
