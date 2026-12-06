@@ -18,7 +18,7 @@
   const POINTS_PER_LETTER = CFG.pointsPerLetter;
   const MAX_SCORE = EPISODES[0].questions.reduce((sum, q) => sum + q.answer.length * POINTS_PER_LETTER, 0);
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ASSET_VERSION = "20261206-1";
+  const ASSET_VERSION = "20261207-1";
 
   const STORAGE = {
     name: "kelimeSahnesi.name.v1",
@@ -660,6 +660,7 @@
           <span>14 soru</span>
           <span>4–10 harf</span>
           <span>${formatClock(MAIN_SECONDS * 1000)}</span>
+          ${episode.level ? `<span>${escapeHtml(episode.level)} seviye</span>` : ""}
         </div>
         <div class="episode-bottom">
           <div class="episode-best">${bestHtml}</div>
@@ -879,7 +880,7 @@
       ? `<p class="modal-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v3.2a4 4 0 0 1-8 0V4Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 5H5.4v1.6A3.4 3.4 0 0 0 8.8 10M16 5h2.6v1.6a3.4 3.4 0 0 1-3.4 3.4M12 11.2V15m-3 5h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Bu bölümdeki rekorun <strong>${formatScore(best.score)}</strong> puan. Yeni bir gece, yeni bir şans.</span></p>`
       : "";
     const content = modalShell({
-      kicker: `Bölüm ${String(episode.id).padStart(2, "0")} · ${escapeHtml(episode.creator || "Set")} seti · Sahne hazır`,
+      kicker: `Bölüm ${String(episode.id).padStart(2, "0")} · ${escapeHtml(episode.creator || "Set")} seti${episode.level ? ` · ${escapeHtml(episode.level)}` : ""} · Sahne hazır`,
       title: "Perde açılıyor.",
       lead: "Tek ana süre, 14 soru ve harf başına 100 puan. Hazırsan adını yaz ve sahneye çık.",
       body: `

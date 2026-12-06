@@ -4,13 +4,13 @@
 
 **Canlı site:** https://baranyavas.github.io/kelime-sahnesi/
 
-- **8 bölüm**, her bölümde **14 soru**
+- **15 bölüm**, her bölümde **14 soru**
 - Her bölümde 4–10 harf arasında **ikişer kelime**
 - **4:00** ana süre, **30 sn** cevap süresi
 - Harf başına **100 puan**; bölüm maksimumu **9.800**
-- 1–3 **DeepSeek**, 4–8 **Claude** etiketli setler
-- Dengeli zorluk: her uzunlukta bir tanıdık/orta, bir daha zor kelime
-- Uzun ve açıklayıcı soru tanımları; eski Türkçe kelimeler var ama tamamı değil
+- 1–3 **DeepSeek**, 4–8 **Claude**, 9–15 **DeepSeek (orta seviye)**
+- Bölüm 9–15 zorluk dağılımı: **3 kolay, 4 orta altı, 4 orta üstü, 3 zor**
+- Uzun ve açıklayıcı soru tanımları; eski Türkçe kelimeler var ama ağırlıklı değil
 - Her soruda **iki kademeli sunucu ipucu** var; puanı etkilemez
 
 ## Kurallar
@@ -42,20 +42,17 @@ python3 -m http.server 4173
 
 Sonra `http://localhost:4173`.
 
-## Yayınlama
-
-Site tamamen statiktir. GitHub Pages / Netlify Drop / herhangi bir statik hosting yeterlidir.
-
 ## Soruları düzenleme
 
-Tüm sorular `questions.js` içindedir. Her soru şu yapıda:
+Tüm sorular `questions.js` içindedir. Yeni bölümlerdeki sorular şu yapıda:
 
 ```js
 {
   "category": "Kavram",
-  "clue": "Yersiz, saçma söz.",
-  "hints": ["Boşuna söylenmiş.", "Saçmalık."],
-  "answer": "ABES"
+  "difficulty": "Orta Altı",
+  "clue": "Bir sıkıntıdan kurtulmak için başvurulan yolu anlatan...",
+  "hints": ["...", "..."],
+  "answer": "ÇARE"
 }
 ```
 
@@ -73,6 +70,6 @@ Kurallar:
 
 - `index.html` — sayfa
 - `styles.css` — sade mavi/sarı arayüz
-- `questions.js` — 8 bölüm × 14 soru
+- `questions.js` — 15 bölüm × 14 soru
 - `app.js` — süre, puan, ipucu ve meydan okuma bağlantısı
 - `assets/fonts/` — Fraunces + Manrope (Google Fonts, OFL)

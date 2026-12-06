@@ -1,15 +1,13 @@
 /*
- * KELİME SAHNESİ — dengeli zorluk seti
+ * KELİME SAHNESİ — 15 bölüm
  *
- * Bölüm 1–3: DeepSeek
- * Bölüm 4–8: Claude
- *
- * Her bölümde 4'ten 10'a kadar her uzunluktan İKİŞER kelime var.
- * Her uzunlukta bir tanıdık/orta, bir daha zor kelime gelecek şekilde dengelendi.
- * Ana tanımlar uzun ve açıklayıcı; "hints" alanındaki iki ek ipucu oyun içinde açılabilir.
+ * 1–3 DeepSeek, 4–8 Claude, 9–15 DeepSeek (orta seviye).
+ * Her bölümde 4'ten 10'a kadar ikişer kelime.
+ * Bölüm 9–15 zorluk dağılımı: 3 kolay, 4 orta altı, 4 orta üstü, 3 zor.
+ * Ana sorular açıklayıcı; her soruda iki kademeli sunucu ipucu var.
  */
 window.KELIME_SAHNESI = {
-  "version": "3.0.0",
+  "version": "4.0.0",
   "config": {
     "mainSeconds": 240,
     "answerSeconds": 30,
@@ -1078,6 +1076,1042 @@ window.KELIME_SAHNESI = {
             "Biriktirme merakı."
           ],
           "answer": "KOLEKSİYON"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Bölüm 9",
+      "creator": "DeepSeek",
+      "level": "Orta",
+      "questions": [
+        {
+          "category": "Edebiyat",
+          "difficulty": "Orta Altı",
+          "clue": "Şiirde somut bir görüntüyle anlatılan düşünceyi, zihinde canlandırılan biçimi anlatan edebiyat terimi.",
+          "hints": [
+            "Şiirde imgelem.",
+            "Zihinde canlanan görüntü."
+          ],
+          "answer": "İMGE"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir sıkıntıya katlanmayı, eziyet çekmeyi; özellikle vefasızlık karşısında duyulan acıyı anlatan eski kelime.",
+          "hints": [
+            "Sıkıntı.",
+            "Vefanın zıddı."
+          ],
+          "answer": "CEFA"
+        },
+        {
+          "category": "Edebiyat",
+          "difficulty": "Kolay",
+          "clue": "Raflarda sıralanan, sayfaları çevrildikçe okuyucuyu başka dünyalara götüren; ciltli ya da karton kapaklı eseri anlatan kelime.",
+          "hints": [
+            "Kütüphanede çok bulunur.",
+            "Okumanın ana aracı."
+          ],
+          "answer": "KİTAP"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Bir iddianın doğruluğunu ortaya koymak için gösterilen belge, iz ya da nesneyi anlatan kelime.",
+          "hints": [
+            "Mahkemede sunulur.",
+            "Delil."
+          ],
+          "answer": "KANIT"
+        },
+        {
+          "category": "Mutfak",
+          "difficulty": "Kolay",
+          "clue": "Yazın en çok aranan, kırmızı içi çekirdeklerle dolu, dilim dilim kesilen büyük meyveyi anlatan kelime.",
+          "hints": [
+            "Yaz meyvesi.",
+            "Kabuğu yeşil, içi kırmızı."
+          ],
+          "answer": "KARPUZ"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir kararı, görüşü ya da durumu kabul etmeyip karşı çıkmayı anlatan kelime.",
+          "hints": [
+            "Kabul etmeme.",
+            "Mahkemede karşı çıkma."
+          ],
+          "answer": "İTİRAZ"
+        },
+        {
+          "category": "Ev",
+          "difficulty": "Orta Altı",
+          "clue": "Duvarda açılan, ışık ve hava girmesini sağlayan camlı açıklığı anlatan kelime.",
+          "hints": [
+            "Işık buradan girer.",
+            "Cam takılır."
+          ],
+          "answer": "PENCERE"
+        },
+        {
+          "category": "Sanat",
+          "difficulty": "Orta Üstü",
+          "clue": "Görkemi, büyüklüğü ve göz alıcılığı; sarayların ve törenlerin havasını anlatan kelime.",
+          "hints": [
+            "Görkem.",
+            "Muhteşemlik."
+          ],
+          "answer": "İHTİŞAM"
+        },
+        {
+          "category": "Ev",
+          "difficulty": "Kolay",
+          "clue": "Dört ayağı ve sırtı olan, oturmak için kullanılan tek kişilik mobilyayı anlatan kelime.",
+          "hints": [
+            "Masanın yanında.",
+            "Oturma aracı."
+          ],
+          "answer": "SANDALYE"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Eksiksiz, kusursuz; aranan bütün nitelikleri taşıyan, üzerinde düzeltilecek bir yanı bulunmayan şeyi anlatan kelime.",
+          "hints": [
+            "Kusursuz.",
+            "Tam not."
+          ],
+          "answer": "MÜKEMMEL"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Çok sayıda insanın bir araya geldiği, izdiham yaratan topluluğu anlatan kelime.",
+          "hints": [
+            "İğne atsan yere düşmez.",
+            "Tenha olmayan yer."
+          ],
+          "answer": "KALABALIK"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Aralarında uygun bir oran bulunanı, birbirine denk düşeni; ölçülü ve ahenkli olanı anlatan kelime.",
+          "hints": [
+            "Orantılı.",
+            "Birbirine denk."
+          ],
+          "answer": "MÜTENASİP"
+        },
+        {
+          "category": "Teknoloji",
+          "difficulty": "Zor",
+          "clue": "Ekranı, klavyesi ve belleğiyle işleri kolaylaştıran; verileri saklayıp işleyen elektronik makineyi anlatan kelime.",
+          "hints": [
+            "Ekran ve klavye.",
+            "Bilgi işlem makinesi."
+          ],
+          "answer": "BİLGİSAYAR"
+        },
+        {
+          "category": "Gezi",
+          "difficulty": "Zor",
+          "clue": "Uçakların kalkıp indiği, yolcuların bavullarıyla terminale koştuğu büyük alanı anlatan kelime.",
+          "hints": [
+            "Pist ve terminal.",
+            "Uçak yolculuğunun başladığı yer."
+          ],
+          "answer": "HAVALİMANI"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Bölüm 10",
+      "creator": "DeepSeek",
+      "level": "Orta",
+      "questions": [
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Gözlemlenebilen, duyularla algılanan somut durum ya da olayı anlatan felsefe ve bilim terimi.",
+          "hints": [
+            "Bilimde gözlenen.",
+            "Gerçekleşmiş durum."
+          ],
+          "answer": "OLGU"
+        },
+        {
+          "category": "Tarih",
+          "difficulty": "Orta Üstü",
+          "clue": "Eski dilde savaşı; iki ordunun kılıç kalkan sesleri arasında karşı karşıya geldiği çarpışmayı anlatan kelime.",
+          "hints": [
+            "Kılıç kalkan.",
+            "Savaş."
+          ],
+          "answer": "CENG"
+        },
+        {
+          "category": "Doğa",
+          "difficulty": "Kolay",
+          "clue": "Ufka doğru uzanan, dalgalarıyla kıyıyı döven, tuzlu su kütlesini anlatan kelime.",
+          "hints": [
+            "Mavi ufuk.",
+            "Yazın serinlediğimiz yer."
+          ],
+          "answer": "DENİZ"
+        },
+        {
+          "category": "Kültür",
+          "difficulty": "Orta Altı",
+          "clue": "Ölen birinin geride bıraktığı mal, para ve hakların yakınlarına geçmesini anlatan kelime.",
+          "hints": [
+            "Aileden kalır.",
+            "Kalan mal."
+          ],
+          "answer": "MİRAS"
+        },
+        {
+          "category": "Mutfak",
+          "difficulty": "Kolay",
+          "clue": "Sütün mayalanmasıyla oluşan, kaşıkla yenen, cacık ve ayranın da temelini oluşturan beyaz yiyeceği anlatan kelime.",
+          "hints": [
+            "Mayalı süt ürünü.",
+            "Cacığın başrolü."
+          ],
+          "answer": "YOĞURT"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Birine ya da bir şeye karşı duyulan yoğun tiksinmeyi ve düşmanlığı anlatan kelime.",
+          "hints": [
+            "Sevginin zıddı.",
+            "İğrenme."
+          ],
+          "answer": "NEFRET"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Sıcakta serinlemek için sallanan, katlanabilir kâğıt ya da kumaş aracı anlatan kelime.",
+          "hints": [
+            "Sıcakta kullanılır.",
+            "Katlanır."
+          ],
+          "answer": "YELPAZE"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir işe alım ya da haber amacıyla yapılan karşılıklı görüşmeyi anlatan kelime.",
+          "hints": [
+            "İş görüşmesi.",
+            "Yüz yüze görüşme."
+          ],
+          "answer": "MÜLAKAT"
+        },
+        {
+          "category": "Mutfak",
+          "difficulty": "Kolay",
+          "clue": "Günün ilk öğününü; çay, peynir, zeytin ve sıcak ekmekle başlayan sabah sofrasını anlatan kelime.",
+          "hints": [
+            "Sabah sofrası.",
+            "Güne başlarken yenir."
+          ],
+          "answer": "KAHVALTI"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Yazı yazmaya yarayan koyu renkli sıvıyı; dolma kalemin içindeki boyayı anlatan kelime.",
+          "hints": [
+            "Kalemin içinde.",
+            "Yazı sıvısı."
+          ],
+          "answer": "MÜREKKEP"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Bir inşaat ya da işi sözleşmeyle üstlenen yükleniciyi anlatan kelime.",
+          "hints": [
+            "İnşaatı alan.",
+            "Taahhüt eden."
+          ],
+          "answer": "MÜTEAHHİT"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Acısını, üzüntüsünü yenmiş, teselli bulmuş; içi rahatlamış olanı anlatan kelime.",
+          "hints": [
+            "Teselli bulmuş.",
+            "Avunmuş."
+          ],
+          "answer": "MÜTESELLİ"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Bir işte sebat göstermeyi, yılmadan devam etmeyi; iradeyi ayakta tutmayı anlatan kelime.",
+          "hints": [
+            "Azim.",
+            "Pes etmemek."
+          ],
+          "answer": "KARARLILIK"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Bir konuda karar veremeyen, tereddütte kalan; iki arada bir derede kalmış kişiyi anlatan kelime.",
+          "hints": [
+            "İkircikli.",
+            "Karar veremeyen."
+          ],
+          "answer": "MÜTEREDDİT"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Bölüm 11",
+      "creator": "DeepSeek",
+      "level": "Orta",
+      "questions": [
+        {
+          "category": "Eğitim",
+          "difficulty": "Orta Altı",
+          "clue": "Bir kelimenin tek seferde söylenen ses birimini; şiirde ölçüyü oluşturan parçayı anlatan sözcük.",
+          "hints": [
+            "Şiir ölçüsü.",
+            "Kelimenin ses parçası."
+          ],
+          "answer": "HECE"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Eski dilde güzelliği; güzel yazı sanatının adında da geçen kökü anlatan kelime.",
+          "hints": [
+            "Güzel olma.",
+            "Güzellik."
+          ],
+          "answer": "HÜSN"
+        },
+        {
+          "category": "Doğa",
+          "difficulty": "Kolay",
+          "clue": "Gökyüzünde pamuk gibi süzülen, yağmurun ve karın habercisi olan beyaz ya da gri kütleyi anlatan kelime.",
+          "hints": [
+            "Gökyüzünde yüzer.",
+            "Yağmur ondan yağar."
+          ],
+          "answer": "BULUT"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Bir uyuşmazlığı çözüme bağlayan mahkeme kararını; aynı zamanda düşünme ve karar verme yetisini anlatan kelime.",
+          "hints": [
+            "Mahkeme kararı.",
+            "Sağduyu."
+          ],
+          "answer": "YARGI"
+        },
+        {
+          "category": "Ulaşım",
+          "difficulty": "Kolay",
+          "clue": "Rüzgârı arkasına alan teknenin direğine gerilen, bezden yapılmış büyük örtüyü anlatan kelime.",
+          "hints": [
+            "Rüzgârla şişer.",
+            "Teknenin kanadı."
+          ],
+          "answer": "YELKEN"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "İnsanın kendi ülkesinden, memleketinden uzakta yaşamasını; yabancı yeri anlatan kelime.",
+          "hints": [
+            "Sıladan uzak.",
+            "Hasret çekilen yer."
+          ],
+          "answer": "GURBET"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Bir işi uzun süre yaparak kazanılan bilgi ve beceriyi; deneyimi anlatan kelime.",
+          "hints": [
+            "Deneyim.",
+            "Yaşayarak öğrenmek."
+          ],
+          "answer": "TECRÜBE"
+        },
+        {
+          "category": "Edebiyat",
+          "difficulty": "Orta Üstü",
+          "clue": "Erenlerin, velilerin gösterdiği olağanüstü hâli; mucizeye benzer davranışı anlatan kelime.",
+          "hints": [
+            "Mucize gibi.",
+            "Evliya gösterisi."
+          ],
+          "answer": "KERAMET"
+        },
+        {
+          "category": "Mutfak",
+          "difficulty": "Kolay",
+          "clue": "Turuncu kabuğu, sulu dilimleri olan; C vitaminiyle ünlü narenciyeyi anlatan kelime.",
+          "hints": [
+            "C vitamini deposu.",
+            "Turuncu meyve."
+          ],
+          "answer": "PORTAKAL"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Yiğitliği, insanlığı ve cömertliği; sözünde duran kişinin erdemini anlatan kelime.",
+          "hints": [
+            "Yiğitlik.",
+            "Mertlik."
+          ],
+          "answer": "MÜRÜVVET"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "İki tarafın bir konuda aynı görüşte buluşması, anlaşmaya varması; uzlaşma ve uyum anlamı taşıyan kelime.",
+          "hints": [
+            "Uzlaşma.",
+            "Anlaşma."
+          ],
+          "answer": "MUTABAKAT"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Zor",
+          "clue": "Malın tek tek, son kullanıcıya satılmasını; toptan satışın karşıtını anlatan kelime.",
+          "hints": [
+            "Toptanın zıddı.",
+            "Market satışı."
+          ],
+          "answer": "PERAKENDE"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Sözleri ve davranışları birbirini tutan, düşünceleri arasında çelişki bulunmayan bir bütünü anlatan kelime.",
+          "hints": [
+            "Sözü sözüne uymak.",
+            "Çelişmemek."
+          ],
+          "answer": "TUTARLILIK"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Yapılması kaçınılmaz olan, ertelenemeyen ve mecburiyet gerektiren bir durumu; yükümlülük hâlini anlatan kelime.",
+          "hints": [
+            "Mecburiyet.",
+            "Şart."
+          ],
+          "answer": "ZORUNLULUK"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Bölüm 12",
+      "creator": "DeepSeek",
+      "level": "Orta",
+      "questions": [
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Mektubun içine konduğu kâğıt kabı; dil bilgisinde belirteç görevi gören sözcük türünü anlatan kelime.",
+          "hints": [
+            "Mektup kabı.",
+            "Dil bilgisinde belirteç."
+          ],
+          "answer": "ZARF"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Terbiyeyi, utanmayı ve toplum içinde uyulması gereken ölçülü davranışı anlatan kelime.",
+          "hints": [
+            "Hayâ.",
+            "Terbiye."
+          ],
+          "answer": "EDEP"
+        },
+        {
+          "category": "Doğa",
+          "difficulty": "Kolay",
+          "clue": "Tomurcuktan açan, renkli yapraklarıyla bahçeyi süsleyen, arıların uğradığı bitkiyi anlatan kelime.",
+          "hints": [
+            "Mis gibi kokar.",
+            "Bahçenin süsü."
+          ],
+          "answer": "ÇİÇEK"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Bir toplumda uyulması gereken ilkeyi; oyunlarda kazanmayı sağlayan düzeni anlatan kelime.",
+          "hints": [
+            "Uyulması gerekir.",
+            "Oyunun yasası."
+          ],
+          "answer": "KURAL"
+        },
+        {
+          "category": "Ulaşım",
+          "difficulty": "Kolay",
+          "clue": "Kürek ya da motorla ilerleyen, denizde kısa yolculuklar için kullanılan küçük tekneyi anlatan kelime.",
+          "hints": [
+            "Kürekle gider.",
+            "Denizde küçük tekne."
+          ],
+          "answer": "SANDAL"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir işi başarmak için gösterilen çabayı, çalışmayı ve azmi anlatan kelime.",
+          "hints": [
+            "Çaba.",
+            "Azim."
+          ],
+          "answer": "GAYRET"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Devlet yönetme sanatını; iktidar ve kamu işleriyle ilgili etkinliği anlatan kelime.",
+          "hints": [
+            "Devlet işleri.",
+            "Politika."
+          ],
+          "answer": "SİYASET"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir kişiye ya da kuruma tanınan ayrıcalığı, üstünlüğü anlatan kelime.",
+          "hints": [
+            "Ayrıcalık.",
+            "Özel hak."
+          ],
+          "answer": "İMTİYAZ"
+        },
+        {
+          "category": "Mutfak",
+          "difficulty": "Kolay",
+          "clue": "Mor kabuğuyla fileto fileto kesilen; karnıyarık ve musakkanın başrolü olan sebzeyi anlatan kelime.",
+          "hints": [
+            "Karnıyarıkta var.",
+            "Mor sebze."
+          ],
+          "answer": "PATLICAN"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Kendi başına ayakta duranı, bağımsız olanı; ayrı bir yapıyı anlatan kelime.",
+          "hints": [
+            "Bağımsız.",
+            "Özerk."
+          ],
+          "answer": "MÜSTAKİL"
+        },
+        {
+          "category": "Tarih",
+          "difficulty": "Orta Altı",
+          "clue": "Eski evlerde çocukların eğitimiyle ilgilenen, dadılık da yapan kadını anlatan kelime.",
+          "hints": [
+            "Çocuk eğitmeni.",
+            "Evde ders veren."
+          ],
+          "answer": "MÜREBBİYE"
+        },
+        {
+          "category": "Bilim",
+          "difficulty": "Zor",
+          "clue": "Bir etkiye karşı gösterilen tepkiyi; kimyada iki maddenin etkileşimini anlatan kelime.",
+          "hints": [
+            "Tepki.",
+            "Kimyasal tepkime."
+          ],
+          "answer": "REAKSİYON"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Özel hayatın gizliliğini, başkalarının bilmemesi gereken kişisel alanı ve bunun korunmasını anlatan kelime.",
+          "hints": [
+            "Gizlilik.",
+            "Özel hayat."
+          ],
+          "answer": "MAHREMİYET"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Yönetimde yetkilerin tek bir merkezde toplanmasını; merkeze bağlılığı anlatan kelime.",
+          "hints": [
+            "Tek merkez.",
+            "Yerinden yönetimin zıddı."
+          ],
+          "answer": "MERKEZİYET"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Bölüm 13",
+      "creator": "DeepSeek",
+      "level": "Orta",
+      "questions": [
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Bir borcun ödenmesi ya da bir işin yapılması için tanınan süreyi anlatan; bankacılıkta da kullanılan kelime.",
+          "hints": [
+            "Bankada kullanılır.",
+            "Süre."
+          ],
+          "answer": "VADE"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Gerçekleşmesi istenen şeyi; istek ve ülküyü anlatan, “beslemek” fiiliyle de kullanılan kelime.",
+          "hints": [
+            "Dilek.",
+            "Arzu."
+          ],
+          "answer": "EMEL"
+        },
+        {
+          "category": "Hayvanlar",
+          "difficulty": "Kolay",
+          "clue": "İnsanın en sadık dostu sayılan, havlayan, koku alma duyusu güçlü evcil hayvanı anlatan kelime.",
+          "hints": [
+            "Tasma takılır.",
+            "Hav hav!"
+          ],
+          "answer": "KÖPEK"
+        },
+        {
+          "category": "Bilim",
+          "difficulty": "Orta Altı",
+          "clue": "Gözlem ve deneye dayanan, sistemli bilgi üreten alanların ortak adını anlatan kelime.",
+          "hints": [
+            "Gözlem ve deney.",
+            "Bilginin düzenli hâli."
+          ],
+          "answer": "BİLİM"
+        },
+        {
+          "category": "Mutfak",
+          "difficulty": "Kolay",
+          "clue": "Dalında yeşil ya da siyah olgunlaşan, kahvaltıda yenilen, sıkıldığında yağ veren meyveyi anlatan kelime.",
+          "hints": [
+            "Kahvaltılık.",
+            "Yağı da var."
+          ],
+          "answer": "ZEYTİN"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Olacak bir şeyden duyulan kaygıyı, tasayı; iç huzursuzluğunu anlatan kelime.",
+          "hints": [
+            "Kaygı.",
+            "Telaş."
+          ],
+          "answer": "ENDİŞE"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Bir kurum ya da işi yürütme, idare etme işini anlatan kelime.",
+          "hints": [
+            "İdare.",
+            "Bir işi çekip çevirme."
+          ],
+          "answer": "YÖNETİM"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Sevinç, korku ya da bekleyişle ortaya çıkan coşkuyu ve iç titremesini anlatan kelime.",
+          "hints": [
+            "Coşku.",
+            "İç titremesi."
+          ],
+          "answer": "HEYECAN"
+        },
+        {
+          "category": "Giyim",
+          "difficulty": "Kolay",
+          "clue": "Belden aşağı giyilen, iki bacağı ayrı saran giysiyi anlatan kelime.",
+          "hints": [
+            "Bacaklara giyilir.",
+            "Üstün alt parçası."
+          ],
+          "answer": "PANTOLON"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Saygıdeğer olanı, hürmete layık olanı; kendisine saygı duyulan kişiyi anlatan kelime.",
+          "hints": [
+            "Saygıdeğer.",
+            "Pek sayın."
+          ],
+          "answer": "MUHTEREM"
+        },
+        {
+          "category": "Eğitim",
+          "difficulty": "Orta Altı",
+          "clue": "Yazıda virgül, nokta, soru işareti gibi işaretlerin kullanımını düzenleyen kuralları anlatan kelime.",
+          "hints": [
+            "İmla kuralları.",
+            "Virgül, nokta..."
+          ],
+          "answer": "NOKTALAMA"
+        },
+        {
+          "category": "Bilim",
+          "difficulty": "Zor",
+          "clue": "Eklemlerde ağrı, şişlik ve hareket kısıtlılığına yol açan hastalığı anlatan kelime.",
+          "hints": [
+            "Eklem ağrısı.",
+            "Yaşlılık hastalığı sanılır."
+          ],
+          "answer": "ROMATİZMA"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Bir işle uğraşıyor olmayı, işi başından aşkın olma durumunu anlatan kelime.",
+          "hints": [
+            "İşi olma.",
+            "Yoğunluk."
+          ],
+          "answer": "MEŞGULİYET"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Durumdan duruma geçen, sürekli değişen, dönüşen; bir hâlden başka bir hâle giren şeyi anlatan kelime.",
+          "hints": [
+            "Değişen.",
+            "Dönüşen."
+          ],
+          "answer": "MÜTEHAVVİL"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Bölüm 14",
+      "creator": "DeepSeek",
+      "level": "Orta",
+      "questions": [
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Doğumdan ölüme kadar geçen yaşam süresini; bir şeyin dayanabildiği zamanı anlatan kelime.",
+          "hints": [
+            "Yaşam süresi.",
+            "Yaşam boyu."
+          ],
+          "answer": "ÖMÜR"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir amaç uğruna bir şeyi gözden çıkarmayı, kurban etmeyi anlatan kelime.",
+          "hints": [
+            "Kurban.",
+            "Canını vermek."
+          ],
+          "answer": "FEDA"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Kolay",
+          "clue": "Ucu kâğıda değdiğinde iz bırakan, yazı yazmaya ya da çizim yapmaya yarayan aracı anlatan kelime.",
+          "hints": [
+            "Okul çantasında olur.",
+            "Yazının aracı."
+          ],
+          "answer": "KALEM"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Güçlü ve yoğun duyguyu; bir şeye aşırı bağlanmayı anlatan kelime.",
+          "hints": [
+            "Aşırı istek.",
+            "İhtiras."
+          ],
+          "answer": "TUTKU"
+        },
+        {
+          "category": "Bilim",
+          "difficulty": "Kolay",
+          "clue": "Geceleri gökyüzünde parlayan, çoğu zaman bir nokta gibi görünen gök cismini anlatan kelime.",
+          "hints": [
+            "Gece parlar.",
+            "Gökyüzünün ışıltısı."
+          ],
+          "answer": "YILDIZ"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir yeri gezenlere yol gösteren kişiyi; bir konuda yol gösterici kitabı anlatan kelime.",
+          "hints": [
+            "Yol gösteren.",
+            "Tur rehberi."
+          ],
+          "answer": "REHBER"
+        },
+        {
+          "category": "Tarih",
+          "difficulty": "Orta Altı",
+          "clue": "Orta Çağ’da at üstünde savaşan, zırh giyen soylu savaşçıyı anlatan kelime.",
+          "hints": [
+            "Zırhlı savaşçı.",
+            "At üstünde."
+          ],
+          "answer": "ŞÖVALYE"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Gönül almak için söylenen güzel sözü; övgü ve ilgiyi anlatan kelime.",
+          "hints": [
+            "Güzel söz.",
+            "Övgü."
+          ],
+          "answer": "İLTİFAT"
+        },
+        {
+          "category": "Doğa",
+          "difficulty": "Kolay",
+          "clue": "Keskin kokulu, kırmızı ya da beyaz çiçekleri olan; baharat olarak da kullanılan bitkiyi anlatan kelime.",
+          "hints": [
+            "Kokusu keskin.",
+            "Çiçek ve baharat."
+          ],
+          "answer": "KARANFİL"
+        },
+        {
+          "category": "Spor",
+          "difficulty": "Orta Üstü",
+          "clue": "Güreş yapan, güçlü kuvvetli olanı; Kırkpınar’da er meydanına çıkanı anlatan kelime.",
+          "hints": [
+            "Güreşçi.",
+            "Yağlı güreş."
+          ],
+          "answer": "PEHLİVAN"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Topluluk önünde coşkuyla ortaya konan gösteriyi; alkış, tempo tutma ve sloganlarla yapılan destek gösterisini anlatan kelime.",
+          "hints": [
+            "Taraftar coşkusu.",
+            "Alkış ve slogan."
+          ],
+          "answer": "TEZAHÜRAT"
+        },
+        {
+          "category": "Bilim",
+          "difficulty": "Zor",
+          "clue": "Toplumu, toplumsal ilişkileri, grupları ve kurumları inceleyen; insanların birlikte yaşama biçimlerini araştıran bilimi anlatan kelime.",
+          "hints": [
+            "Toplum bilimi.",
+            "Toplumbilim."
+          ],
+          "answer": "SOSYOLOJİ"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Dini inançlarına bağlı yaşayan, ibadetlerini yerine getiren, dindar kişiyi anlatan kelime.",
+          "hints": [
+            "Dindar.",
+            "İbadet eden."
+          ],
+          "answer": "MÜTEDEYYİN"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "İki ya da daha fazla şey arasında karşılaştırma yapılarak oluşturulanı anlatan kelime.",
+          "hints": [
+            "Karşılaştırmalı.",
+            "İki şeyi kıyaslayan."
+          ],
+          "answer": "MUKAYESELİ"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Bölüm 15",
+      "creator": "DeepSeek",
+      "level": "Orta",
+      "questions": [
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Bir ev ya da işyeri için kullanıldığı süre boyunca ödenen düzenli ücreti anlatan kelime.",
+          "hints": [
+            "Ev sahibine ödenir.",
+            "Aylık ödeme."
+          ],
+          "answer": "KİRA"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Üstü",
+          "clue": "Sözünde durmayı, sevgi ve bağlılıkta sadık kalmayı anlatan; “ahde ......” diye de kullanılan kelime.",
+          "hints": [
+            "Sadakat.",
+            "Ahde bağlılık."
+          ],
+          "answer": "VEFA"
+        },
+        {
+          "category": "Doğa",
+          "difficulty": "Kolay",
+          "clue": "Evlerin çevresinde çiçek, ağaç ve sebze yetiştirilen; çevresi çitle çevrili açık alanı anlatan kelime.",
+          "hints": [
+            "Çitteki yeşil alan.",
+            "Çiçekler burada yetişir."
+          ],
+          "answer": "BAHÇE"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Orta Altı",
+          "clue": "Geçmiş, şimdi ve geleceği kapsayan akışı; bir işin yapıldığı süreyi anlatan kelime.",
+          "hints": [
+            "Saatle ölçülür.",
+            "Vakit."
+          ],
+          "answer": "ZAMAN"
+        },
+        {
+          "category": "Mimari",
+          "difficulty": "Kolay",
+          "clue": "Camiin yanında yükselen, ezanın okunduğu ince ve uzun kuleyi anlatan kelime.",
+          "hints": [
+            "Camiin yanında.",
+            "Ezan buradan okunur."
+          ],
+          "answer": "MİNARE"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Sırlarını paylaştığın, en gizli düşüncelerini bile çekinmeden anlatabildiğin, güvendiğin yakın arkadaşı anlatan kelime.",
+          "hints": [
+            "Sır tutan.",
+            "Can arkadaşı."
+          ],
+          "answer": "SIRDAŞ"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "Bir işin izlenecek yolunu gösteren planı; radyo ya da televizyonda yayınlanan içeriği anlatan kelime.",
+          "hints": [
+            "Plan.",
+            "Yayın akışı."
+          ],
+          "answer": "PROGRAM"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Bir iş için izin vermeyi, olur demeyi; kolaylık göstermeyi anlatan kelime.",
+          "hints": [
+            "İzin.",
+            "Olur verme."
+          ],
+          "answer": "MÜSAADE"
+        },
+        {
+          "category": "Sanat",
+          "difficulty": "Kolay",
+          "clue": "Bir anı ölümsüzleştiren, kâğıda basılan ya da ekranda görünen görüntüyü anlatan kelime.",
+          "hints": [
+            "Anı yakalar.",
+            "Kare kare."
+          ],
+          "answer": "FOTOĞRAF"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Üstü",
+          "clue": "Kendini uzman ya da yetkili biri gibi gösterip insanları kandıran, sahte vaatlerle iş yapan kişiyi anlatan kelime.",
+          "hints": [
+            "Hilebaz.",
+            "Sahte uzman."
+          ],
+          "answer": "ŞARLATAN"
+        },
+        {
+          "category": "Günlük",
+          "difficulty": "Orta Altı",
+          "clue": "İş yerlerinde, okullarda ya da alışveriş merkezlerinde yemek ve içecek satılan yeri anlatan kelime.",
+          "hints": [
+            "Yemekhane.",
+            "Çay-kahve molası."
+          ],
+          "answer": "KAFETERYA"
+        },
+        {
+          "category": "Mutfak",
+          "difficulty": "Zor",
+          "clue": "Salam, sosis, pastırma gibi işlenmiş et ürünlerinin satıldığı dükkânı anlatan kelime.",
+          "hints": [
+            "İşlenmiş et satılır.",
+            "Salam, sosis reyonu."
+          ],
+          "answer": "ŞARKÜTERİ"
+        },
+        {
+          "category": "Kavram",
+          "difficulty": "Zor",
+          "clue": "Ülkesine gönülden bağlı, ülkesi için çalışmayı görev sayan kişiyi anlatan kelime.",
+          "hints": [
+            "Yurtsever.",
+            "Ülkesini seven."
+          ],
+          "answer": "VATANSEVER"
+        },
+        {
+          "category": "Sanat",
+          "difficulty": "Zor",
+          "clue": "Kitap, film, oyun ya da sanat eserlerini değerlendirip görüşünü yazan kişiyi anlatan kelime.",
+          "hints": [
+            "Sanat yorumcusu.",
+            "Görüş yazan."
+          ],
+          "answer": "ELEŞTİRMEN"
         }
       ]
     }
