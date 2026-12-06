@@ -1,15 +1,15 @@
 /*
- * KELİME SAHNESİ — zorlu soru seti
+ * KELİME SAHNESİ — dengeli zorluk seti
  *
  * Bölüm 1–3: DeepSeek
  * Bölüm 4–8: Claude
  *
- * Her bölümde 4'ten 10'a kadar her harf uzunluğundan İKİŞER kelime vardır.
- * Toplam 14 soru, harf başına 100 puan, maksimum 9.800 puan.
- * "hints" alanındaki iki ipucu oyun içinde sırayla açılabilir; puanı etkilemez.
+ * Her bölümde 4'ten 10'a kadar her uzunluktan İKİŞER kelime var.
+ * Her uzunlukta bir tanıdık/orta, bir daha zor kelime gelecek şekilde dengelendi.
+ * Ana tanımlar uzun ve açıklayıcı; "hints" alanındaki iki ek ipucu oyun içinde açılabilir.
  */
 window.KELIME_SAHNESI = {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "config": {
     "mainSeconds": 240,
     "answerSeconds": 30,
@@ -23,8 +23,17 @@ window.KELIME_SAHNESI = {
       "creator": "DeepSeek",
       "questions": [
         {
+          "category": "Günlük",
+          "clue": "Bir sıkıntıdan, dertten ya da zor durumdan kurtulmak için başvurulan yolu anlatan; “çözüm” ve “deva” ile yakın anlamlı kelime.",
+          "hints": [
+            "Bulamayan \"…sizim\" der.",
+            "\"Çözüm\" kelimesinin yakın anlamlısı gibi düşünün."
+          ],
+          "answer": "ÇARE"
+        },
+        {
           "category": "Kavram",
-          "clue": "Yersiz, saçma söz.",
+          "clue": "Yersiz, gereksiz ve akla uygun olmayan bir davranışı ya da sözü anlatmak için kullanılan; çoğu zaman “boşuna” anlamıyla birlikte düşünülen kelime.",
           "hints": [
             "Boşuna söylenmiş.",
             "Saçmalık."
@@ -32,17 +41,17 @@ window.KELIME_SAHNESI = {
           "answer": "ABES"
         },
         {
-          "category": "Kavram",
-          "clue": "Verilen söz; antlaşma.",
+          "category": "Mimari",
+          "clue": "Bir akarsuyun, vadinin ya da boğazın iki yakasını birbirine bağlayan yapıyı anlatan; üzerinden geçmek için kullanılan geçit.",
           "hints": [
-            "Ahde vefa.",
-            "Sözünde durmak için verilen."
+            "İstanbul'da Boğaz'ın üzerinde üç tane var.",
+            "\"…yü geçene kadar ayıya dayı de\" sözünü hatırlayın."
           ],
-          "answer": "AHİT"
+          "answer": "KÖPRÜ"
         },
         {
           "category": "Günlük",
-          "clue": "Yakın dost.",
+          "clue": "Kişinin kendisine çok yakın, sırlarını paylaştığı samimi dostu için kullandığı, Arapça kökenli gündelik kelime.",
           "hints": [
             "Can ciğer arkadaş.",
             "Sırdaş."
@@ -50,17 +59,17 @@ window.KELIME_SAHNESI = {
           "answer": "AHBAP"
         },
         {
-          "category": "Kavram",
-          "clue": "Bir şeyin karşılığı.",
+          "category": "Günlük",
+          "clue": "İbresi hep kuzeyi gösteren, yön bulmaya yarayan aracı anlatan; denizcilerin ve izcilerin vazgeçilmezi.",
           "hints": [
-            "Ödenen fiyat.",
-            "Bir fedakârlığın karşılığı."
+            "Denizcilerin, izcilerin vazgeçilmezi.",
+            "Ne yapacağını bilemeyene \"…sını şaşırmış\" deriz."
           ],
-          "answer": "BEDEL"
+          "answer": "PUSULA"
         },
         {
           "category": "Edebiyat",
-          "clue": "Eski dilde kuş yuvası.",
+          "clue": "Eski şiirde kuşların yuvasına verilen ad; mecazen bir kişinin ya da gönlün sığındığı yeri anlatır.",
           "hints": [
             "Dalda kurulur.",
             "Şairin gönlündeki kuş yuvası."
@@ -68,17 +77,17 @@ window.KELIME_SAHNESI = {
           "answer": "AŞİYAN"
         },
         {
-          "category": "Kavram",
-          "clue": "Suçsuz bulunma; aklanma.",
+          "category": "Hayvanlar",
+          "clue": "Koloniler hâlinde yaşayan, çalışkanlığıyla bilinen küçük böceği anlatan; Ağustos böceği masalındaki çalışkan karakter.",
           "hints": [
-            "Mahkemenin aklanma kararı.",
-            "Suçsuzluk hükmü."
+            "Ağustos böceği masalını hatırlayın.",
+            "Kışlık erzağını yazdan toplar; Süleyman Peygamber kıssasında da konuşur."
           ],
-          "answer": "BERAAT"
+          "answer": "KARINCA"
         },
         {
           "category": "Kavram",
-          "clue": "İki sözün birbirini tutmaması.",
+          "clue": "Aynı anda ileri sürülen iki düşüncenin birbirini tutmaması; mantıkta “paradoks” olarak da adlandırılan durum.",
           "hints": [
             "Tutarsızlık.",
             "Mantıkta paradoks."
@@ -86,17 +95,17 @@ window.KELIME_SAHNESI = {
           "answer": "ÇELİŞKİ"
         },
         {
-          "category": "Kavram",
-          "clue": "Anlayış; kavrayış.",
+          "category": "Mimari",
+          "clue": "Basamaklardan oluşan, inip çıkmaya yarayan yapıyı anlatan; alışveriş merkezlerinde yürüyeni bulunan düzenek.",
           "hints": [
-            "İnce sezgi.",
-            "Bir işi kavrayıp yürütme gücü."
+            "Alışveriş merkezlerinde yürüyeni de var.",
+            "Başarıyı adım adım tırmanmaya benzetiriz: kariyer …i."
           ],
-          "answer": "DİRAYET"
+          "answer": "MERDİVEN"
         },
         {
           "category": "Kavram",
-          "clue": "Hak etme.",
+          "clue": "Bir emeğin, davranışın ya da hak edişin karşılığını alma durumunu anlatan; “hak etme” anlamında kullanılan kelime.",
           "hints": [
             "Emeğinin karşılığı.",
             "Hak edenin hâli."
@@ -104,17 +113,17 @@ window.KELIME_SAHNESI = {
           "answer": "İSTİHKAK"
         },
         {
-          "category": "Kavram",
-          "clue": "Birinin zayıflığından yararlanma.",
+          "category": "Kültür",
+          "clue": "Kitapların düzenli biçimde saklanıp okunduğu yeri anlatan; yüksek sesle konuşulmayan, İskenderiye’nin ünlü olduğu yer.",
           "hints": [
-            "Sömürme.",
-            "Emek sömürüsü."
+            "Burada yüksek sesle konuşulmaz.",
+            "Antik çağın en ünlüsü İskenderiye'deydi."
           ],
-          "answer": "İSTİSMAR"
+          "answer": "KÜTÜPHANE"
         },
         {
           "category": "Kavram",
-          "clue": "Üzülmüş; duygulanmış.",
+          "clue": "Bir olaydan, sözden ya da durumdan etkilenerek üzüntü duyan, içi burkulan kişiyi anlatan; “teessür duymak” fiiliyle aynı kökten gelen kelime.",
           "hints": [
             "İçi burkulmuş.",
             "Teessür duyan."
@@ -122,31 +131,22 @@ window.KELIME_SAHNESI = {
           "answer": "MÜTEESSİR"
         },
         {
+          "category": "Hayvanlar",
+          "clue": "Sırtında sert bir kabuk taşıyan, yavaşlığıyla bilinen sürüngenin adı; tavşanla yarışı kazanan hayvan.",
+          "hints": [
+            "Tavşanla yarışını kazanmıştı.",
+            "Akdeniz kıyılarındaki Caretta caretta bunun bir türü."
+          ],
+          "answer": "KAPLUMBAĞA"
+        },
+        {
           "category": "Kavram",
-          "clue": "İlişki, bağ; vesile.",
+          "clue": "İnsanın alın yazısı, kaçınılmaz sonu ve kaderi anlamında kullanılan; “mukadder” kökünden gelen kelime.",
           "hints": [
-            "Dolaylı ilgi.",
-            "Bir şeyin sebebiyle."
+            "Kader.",
+            "Değiştirilemez sanılan."
           ],
-          "answer": "MÜNASEBET"
-        },
-        {
-          "category": "Tarih",
-          "clue": "Egemenliğin halka ait olduğu yönetim.",
-          "hints": [
-            "29 Ekim 1923.",
-            "Atatürk’ün emaneti."
-          ],
-          "answer": "CUMHURİYET"
-        },
-        {
-          "category": "Tarih",
-          "clue": "Beşiktaş’taki tarihî saray.",
-          "hints": [
-            "Saatleri 9’u 5 geçiyor.",
-            "Boğaz kıyısında, deniz doldurularak yapılan bahçe."
-          ],
-          "answer": "DOLMABAHÇE"
+          "answer": "MUKADDERAT"
         }
       ]
     },
@@ -156,130 +156,130 @@ window.KELIME_SAHNESI = {
       "creator": "DeepSeek",
       "questions": [
         {
-          "category": "Bilim",
-          "clue": "Sesin geri dönüşü; yankı.",
-          "hints": [
-            "Dağda bağırınca duyulur.",
-            "Echo."
-          ],
-          "answer": "AKİS"
-        },
-        {
-          "category": "Edebiyat",
-          "clue": "Eski dilde şarap.",
-          "hints": [
-            "Kadehte sunulur.",
-            "Divan şiirinde sunulan içki."
-          ],
-          "answer": "BADE"
-        },
-        {
           "category": "Günlük",
-          "clue": "Yüz, sima.",
+          "clue": "Ucunda iğne bulunan, balık tutmaya yarayan ip ya da kamışı anlatan; Galata Köprüsü’nde sıra sıra görülen av aracı.",
           "hints": [
-            "Aynada görünür.",
-            "İnsanın dış yüzü."
+            "Galata Köprüsü'nde sıra sıra görürsünüz.",
+            "Birini tuzağa düşürmeye çalışana \"… atıyor\" deriz."
           ],
-          "answer": "ÇEHRE"
+          "answer": "OLTA"
         },
         {
           "category": "Kavram",
-          "clue": "Eski dilde iç, gönül.",
+          "clue": "İki taraf arasında karşılıklı olarak verilen sözü, yerine getirilmesi gereken bağlayıcı vaadi anlatan eski kökenli kelime.",
           "hints": [
-            "İçte olan.",
-            "Derinliğine inmek."
+            "Ahde vefa.",
+            "Sözünde durmak için verilen."
           ],
-          "answer": "DERUN"
-        },
-        {
-          "category": "Edebiyat",
-          "clue": "Aklını yitirmiş; meczup.",
-          "hints": [
-            "Leyla ile Mecnun’un hâli.",
-            "Deli."
-          ],
-          "answer": "DİVANE"
-        },
-        {
-          "category": "Tarih",
-          "clue": "Eski dilde büyükler, ileri gelenler.",
-          "hints": [
-            "Toplumun önde gelenleri.",
-            "Sözü dinlenen kişiler."
-          ],
-          "answer": "EKABİR"
+          "answer": "AHİT"
         },
         {
           "category": "Kavram",
-          "clue": "Yeterlik; ustalık belgesi.",
+          "clue": "Acıya, sıkıntıya ve beklemeye yakınmadan katlanma gücünü anlatan; “sonu selamettir” diye övülen erdem.",
           "hints": [
-            "Sürücü belgesi.",
-            "Bir işi yapabilme yeterliliği."
+            "Sonu selamettir, derler.",
+            "Artık dayanamayan \"… taşı çatladı\" der."
           ],
-          "answer": "EHLİYET"
+          "answer": "SABIR"
         },
         {
           "category": "Kavram",
-          "clue": "Hakkından vazgeçme.",
+          "clue": "Bir şeyi elde etmek ya da bir davranışın sonucuna katlanmak için ödenen karşılık; çoğu zaman para değil, bir fedakârlık olarak düşünülür.",
           "hints": [
-            "Fedakârlık.",
-            "Vazgeçme; el çekme."
+            "Ödenen fiyat.",
+            "Bir fedakârlığın karşılığı."
           ],
-          "answer": "FERAGAT"
+          "answer": "BEDEL"
+        },
+        {
+          "category": "Ev",
+          "clue": "Binanın dış duvarından taşan, çevresi korkuluklu açık bölümü anlatan; yazın çay içilen, çamaşır asılan yer.",
+          "hints": [
+            "Yazın orada çay içilir, çamaşır asılır.",
+            "Romeo ile Juliet'in en ünlü sahnesi burada geçer."
+          ],
+          "answer": "BALKON"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Mahkeme sonucunda sanığın suçsuz bulunup aklanmasını anlatan; hukuk dilinde kullanılan Arapça kökenli kelime.",
+          "hints": [
+            "Mahkemenin aklanma kararı.",
+            "Suçsuzluk hükmü."
+          ],
+          "answer": "BERAAT"
         },
         {
           "category": "Günlük",
-          "clue": "Danışma; görüş alma.",
+          "clue": "Yağmurdan ya da güneşten korunmak için açılıp kapanan aracı anlatan; plajda altına sığındığımız eşya.",
           "hints": [
-            "Akıl danışmak.",
-            "Bir konuda fikir sorma."
+            "Kapalı yerde açmak uğursuzluk sayılır.",
+            "Plajda altına sığınırız, yağmurda elimizde taşırız."
           ],
-          "answer": "İSTİŞARE"
+          "answer": "ŞEMSİYE"
         },
         {
-          "category": "Günlük",
-          "clue": "Karışma; el atma.",
+          "category": "Kavram",
+          "clue": "Bir işin inceliklerini kavrayıp güçlüklerini aşma yeteneğini anlatan; “anlayış” ve “kavrayış”la eş anlamlı eski kelime.",
           "hints": [
-            "İşe karışma.",
-            "Doktorun ameliyatı."
+            "İnce sezgi.",
+            "Bir işi kavrayıp yürütme gücü."
           ],
-          "answer": "MÜDAHALE"
+          "answer": "DİRAYET"
         },
         {
-          "category": "Bilim",
-          "clue": "Dayanma gücü; direnç.",
+          "category": "Hayvanlar",
+          "clue": "Barışın simgesi sayılan, eskiden mektup da taşıyan kuşu anlatan; Taksim ve Eminönü’nde yem atılan hayvan.",
           "hints": [
-            "Fizikte direnç.",
-            "Maddenin kopmaya karşı koyması."
+            "Taksim'de, Eminönü'nde yem atılır.",
+            "Postacısı da var, takla atanı da."
           ],
-          "answer": "MUKAVEMET"
+          "answer": "GÜVERCİN"
         },
         {
-          "category": "Kültür",
-          "clue": "Uygarlık.",
+          "category": "Kavram",
+          "clue": "Bir kişinin zayıflığını, emeğini ya da iyi niyetini kendi çıkarı için kullanma; “sömürme” anlamına gelen kelime.",
           "hints": [
-            "İnsanlığın ilerleme düzeyi.",
-            "Şehir hayatının getirdiği düzen."
+            "Sömürme.",
+            "Emek sömürüsü."
           ],
-          "answer": "MEDENİYET"
+          "answer": "İSTİSMAR"
         },
         {
-          "category": "Sanat",
-          "clue": "Deklanşöre basan meslek.",
+          "category": "Mutfak",
+          "clue": "Altta su kaynatılan, üstüne demlik oturtulan iki katlı kabı anlatan; Türk kahvaltısının görünmeyen kahramanı.",
           "hints": [
-            "Vesikalık çeker.",
-            "“Gülümseyin!” der."
+            "Türk kahvaltısının görünmeyen kahramanı.",
+            "Demlik bunun tepesinde durur; içinde çay değil su vardır."
           ],
-          "answer": "FOTOĞRAFÇI"
+          "answer": "ÇAYDANLIK"
         },
         {
-          "category": "Gezi",
-          "clue": "Uçakların kalkıp indiği büyük alan.",
+          "category": "Kavram",
+          "clue": "İki şey arasındaki ilgi, bağ ya da bir şeyin olmasına yol açan vesile; “dolayısıyla” diye çevrilebilecek kelime.",
           "hints": [
-            "Terminali vardır.",
-            "Pist."
+            "Dolaylı ilgi.",
+            "Bir şeyin sebebiyle."
           ],
-          "answer": "HAVALİMANI"
+          "answer": "MÜNASEBET"
+        },
+        {
+          "category": "Ulaşım",
+          "clue": "Üstündeki büyük pervaneler sayesinde dikine kalkıp inebilen hava aracını anlatan; pisti olmayan, havada asılı kalabilen araç.",
+          "hints": [
+            "Piste ihtiyacı yok, havada asılı da kalabilir.",
+            "Hava ambulansı genellikle budur."
+          ],
+          "answer": "HELİKOPTER"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Kendini büyük gören, kibirlenen, burnu büyük davranan kişiyi anlatan; “kibirli” kelimesinin Arapça kökenli karşılığı.",
+          "hints": [
+            "Burnu Kafdağı’nda.",
+            "Tevazuun zıddı."
+          ],
+          "answer": "MÜTEKEBBİR"
         }
       ]
     },
@@ -289,130 +289,130 @@ window.KELIME_SAHNESI = {
       "creator": "DeepSeek",
       "questions": [
         {
-          "category": "Edebiyat",
-          "clue": "Eski dilde içki ve sohbet meclisi.",
+          "category": "Günlük",
+          "clue": "Güldürmek, eğlendirmek için yapılan söz ya da davranışı anlatan; 1 Nisan’da bolca yapılan muziplik.",
           "hints": [
-            "Sazlı sözlü gece.",
-            "Divan şiirinde ezel meclisi."
+            "1 Nisan'da bolca yapılır.",
+            "Ciddiyetin karşıtı; \"… bir yana\" deriz."
           ],
-          "answer": "BEZM"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Eziyet, sıkıntı.",
-          "hints": [
-            "Sıkıntı çekmek.",
-            "Vefanın zıddı."
-          ],
-          "answer": "CEFA"
+          "answer": "ŞAKA"
         },
         {
           "category": "Edebiyat",
-          "clue": "Büyü, sihir.",
+          "clue": "Divan edebiyatında sevgiliden gelen bir lütuf gibi sunulan, kadehle içilen içkinin eski adı.",
           "hints": [
-            "Büyülü söz.",
-            "Sihirli hâl."
+            "Kadehte sunulur.",
+            "Divan şiirinde sunulan içki."
           ],
-          "answer": "EFSUN"
+          "answer": "BADE"
         },
         {
-          "category": "Kavram",
-          "clue": "Eski dilde düşünceler.",
+          "category": "Gezi",
+          "clue": "Kazık ve iplerle gerilen, bezden yapılmış taşınabilir barınağı anlatan; kamp yapanların geceyi geçirdiği yer.",
           "hints": [
-            "Halkın fikirleri.",
-            "Fikirler."
+            "Kamp yapanların evi.",
+            "Sirkler de genellikle bunun altında kurulur."
           ],
-          "answer": "EFKÂR"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Kaygı, tasa.",
-          "hints": [
-            "İç sıkıntısı.",
-            "Telaş."
-          ],
-          "answer": "ENDİŞE"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Çaba; çalışıp didinme.",
-          "hints": [
-            "Çalışkanlık.",
-            "Azim."
-          ],
-          "answer": "GAYRET"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Anlayış; sezgi gücü.",
-          "hints": [
-            "Zeki olma.",
-            "İnce kavrayış."
-          ],
-          "answer": "FERASET"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Gerçek; doğru olan.",
-          "hints": [
-            "Yalanın zıddı.",
-            "Gerçeğin ta kendisi."
-          ],
-          "answer": "HAKİKAT"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Eksiksiz, kusursuz.",
-          "hints": [
-            "Tam not.",
-            "En iyi."
-          ],
-          "answer": "MÜKEMMEL"
+          "answer": "ÇADIR"
         },
         {
           "category": "Günlük",
-          "clue": "Başvuru.",
+          "clue": "İnsanın dış görünüşünü, yüzünü ve yüz ifadesini anlatan; “sima” ile eş anlamlı, Arapça kökenli sözcük.",
           "hints": [
-            "Resmî dilekçe.",
-            "Bir yere başvurmak."
+            "Aynada görünür.",
+            "İnsanın dış yüzü."
           ],
-          "answer": "MÜRACAAT"
-        },
-        {
-          "category": "Kavram",
-          "clue": "İçtenlik.",
-          "hints": [
-            "Yapmacıksız dostluk.",
-            "Senli benli olmak."
-          ],
-          "answer": "SAMİMİYET"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Çok sayıda insan yığını.",
-          "hints": [
-            "İğne atsan yere düşmez.",
-            "Tenha olmayan yer."
-          ],
-          "answer": "KALABALIK"
-        },
-        {
-          "category": "Ulaşım",
-          "clue": "Dikine kalkan hava aracı.",
-          "hints": [
-            "Pervaneli.",
-            "Hava ambulansı."
-          ],
-          "answer": "HELİKOPTER"
+          "answer": "ÇEHRE"
         },
         {
           "category": "Hayvanlar",
-          "clue": "Sırtında kabuk taşıyan sürüngen.",
+          "clue": "Gagası kıvrık, pençeleri güçlü, yükseklerde uçan büyük yırtıcı kuşu anlatan; kuşların kralı sayılan hayvan.",
           "hints": [
-            "Tavşanla yarışan.",
-            "Caretta caretta."
+            "Kuşların kralı sayılır.",
+            "Siyah-beyazlı bir futbol kulübünün sembolü."
           ],
-          "answer": "KAPLUMBAĞA"
+          "answer": "KARTAL"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Aklını yitirmiş, davranışları ölçüyü aşmış kişiyi anlatan; divan edebiyatında âşığın hâlini tanımlamak için de kullanılan kelime.",
+          "hints": [
+            "Leyla ile Mecnun’un hâli.",
+            "Deli."
+          ],
+          "answer": "DİVANE"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Numaralı biletlere çekilişle ikramiye dağıtan talih oyununu anlatan; yılbaşında büyük ikramiyesi konuşulan oyun.",
+          "hints": [
+            "Yılbaşında büyük ikramiyesi konuşulur.",
+            "Beklenmedik bir şansa \"… vurdu\" deriz."
+          ],
+          "answer": "PİYANGO"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Bir işi yapabilecek bilgi, beceri ve yetkinliğe sahip olmayı anlatan; sürücü belgesi için de kullanılan kelime.",
+          "hints": [
+            "Sürücü belgesi.",
+            "Bir işi yapabilme yeterliliği."
+          ],
+          "answer": "EHLİYET"
+        },
+        {
+          "category": "Doğa",
+          "clue": "Bulutla yer arasında oluşan, gök gürültüsüyle gelen elektrik boşalmasını anlatan; paratonerin koruduğu doğa olayı.",
+          "hints": [
+            "Paratoner binaları bundan korur.",
+            "Osmanlı padişahı I. Bayezid'in lakabı."
+          ],
+          "answer": "YILDIRIM"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Bir işe, bir söze ya da bir duruma dışarıdan karışmayı; gerektiğinde zor kullanarak araya girmeyi anlatan kelime.",
+          "hints": [
+            "İşe karışma.",
+            "Doktorun ameliyatı."
+          ],
+          "answer": "MÜDAHALE"
+        },
+        {
+          "category": "Mutfak",
+          "clue": "Portakala benzeyen, kabuğu kolay soyulan küçük turunçgili anlatan; kışın Ege ve Akdeniz’de yetişen meyve.",
+          "hints": [
+            "Kabuğunu sobanın üstüne koyarlar, ev mis kokar.",
+            "Kış meyvesi; Ege'de, Akdeniz'de yetişir."
+          ],
+          "answer": "MANDALİNA"
+        },
+        {
+          "category": "Bilim",
+          "clue": "Bir güce, darbeye veya kopmaya karşı koyma; dayanma gücü ve direnç anlamında fizikte de kullanılan kelime.",
+          "hints": [
+            "Fizikte direnç.",
+            "Maddenin kopmaya karşı koyması."
+          ],
+          "answer": "MUKAVEMET"
+        },
+        {
+          "category": "Mutfak",
+          "clue": "Zeytin meyvesinden sıkılarak elde edilen yağı anlatan; sızması en makbul olan, salatalara tat veren ürün.",
+          "hints": [
+            "Sızması en makbulüdür.",
+            "Haklı çıkan için \"… gibi üste çıktı\" deriz."
+          ],
+          "answer": "ZEYTİNYAĞI"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Yeni bir iş, girişim ya da atılım başlatan; risk alarak bir işi yürütmeye çalışan kişiyi anlatan kelime.",
+          "hints": [
+            "İş kuran.",
+            "Cesur girişim."
+          ],
+          "answer": "MÜTEŞEBBİS"
         }
       ]
     },
@@ -422,44 +422,53 @@ window.KELIME_SAHNESI = {
       "creator": "Claude",
       "questions": [
         {
-          "category": "Tarih",
-          "clue": "Eski dilde savaş.",
+          "category": "Kavram",
+          "clue": "Düşünme, akıl yürütme, kavrama ve sonuç çıkarma yeteneğini anlatan; IQ testlerinin ölçmeye çalıştığı zihinsel kapasite.",
           "hints": [
-            "Kılıç kalkan.",
-            "Yiğitlik."
+            "IQ testleri bunu ölçmeye çalışır.",
+            "Bu yarışma da biraz bunu sınıyor, değil mi?"
           ],
-          "answer": "CENG"
+          "answer": "ZEKA"
         },
         {
           "category": "Edebiyat",
-          "clue": "Eski dilde göz.",
+          "clue": "Divan şiirinde dostlarla bir araya gelinen, sazın, sözün ve kadehin eksik olmadığı eğlence meclisinin adı.",
           "hints": [
-            "Gören organ.",
-            "Divan şiirinde sevgilinin gözü."
+            "Sazlı sözlü gece.",
+            "Divan şiirinde ezel meclisi."
           ],
-          "answer": "DİDE"
+          "answer": "BEZM"
         },
         {
-          "category": "Edebiyat",
-          "clue": "Ayrılık.",
+          "category": "Müzik",
+          "clue": "Çene altına yerleştirilip yayla çalınan dört telli çalgıyı anlatan; senfoni orkestralarının en kalabalık grubunu oluşturan enstrüman.",
           "hints": [
-            "Hicran.",
-            "Vuslatın zıddı."
+            "Senfoni orkestrasının en kalabalık grubu.",
+            "Paganini bu çalgının efsanesidir."
           ],
-          "answer": "FİRAK"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Eski dilde şüphe.",
-          "hints": [
-            "Kuşku.",
-            "İçe düşen kuşku."
-          ],
-          "answer": "GÜMAN"
+          "answer": "KEMAN"
         },
         {
           "category": "Kavram",
-          "clue": "Dolaşık, karışık.",
+          "clue": "Bir şeyin iç tarafını, insanın iç dünyasını ve gönlünü anlatan; günlük dilde “derin” ile karıştırılan eski kelime.",
+          "hints": [
+            "İçte olan.",
+            "Derinliğine inmek."
+          ],
+          "answer": "DERUN"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Görme bozukluğunu düzeltmek ya da gözü korumak için takılan camlı aracı anlatan; miyopların onsuz zorlandığı eşya.",
+          "hints": [
+            "Miyoplar bunsuz zorlanır.",
+            "Güneşlisi de var, kayak için olanı da."
+          ],
+          "answer": "GÖZLÜK"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Düğüm düğüm olmuş, çözülmesi zorlaşmış, birbirine geçmiş şeyleri anlatan; mecazen karmaşık işleri niteler.",
           "hints": [
             "Çözülmesi zor.",
             "Düğüm gibi."
@@ -467,85 +476,76 @@ window.KELIME_SAHNESI = {
           "answer": "GİRİFT"
         },
         {
-          "category": "Kavram",
-          "clue": "Yabancı yer; sıladan uzaklık.",
+          "category": "Kültür",
+          "clue": "Bir şeyin adını söylemeden özelliklerini anlatıp karşıdakine buldurmaya çalışmayı anlatan; “bil bakalım ne?” diye başlayan söz oyunu.",
           "hints": [
-            "Hasret çekmek.",
-            "Sıladan uzakta olma."
+            "\"Bil bakalım ne?\" diye başlar.",
+            "Çocukluğumuzun söz oyunu; cevabı sorunun içinde saklıdır."
           ],
-          "answer": "GURBET"
+          "answer": "BİLMECE"
         },
         {
           "category": "Kavram",
-          "clue": "Yurt sevgisi; gayret.",
+          "clue": "Kendi hakkından, bir alacağından ya da bir beklentisinden gönüllü olarak vazgeçmeyi anlatan; “fedakârlık”la yakın anlamlı kelime.",
           "hints": [
-            "Millî duygu.",
-            "Yurtseverlik."
+            "Fedakârlık.",
+            "Vazgeçme; el çekme."
           ],
-          "answer": "HAMİYET"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Coşku; iç titremesi.",
-          "hints": [
-            "Sevinç veya korku.",
-            "Ajitasyon."
-          ],
-          "answer": "HEYECAN"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Yazı yazmaya yarayan sıvı.",
-          "hints": [
-            "Kalemin içinde.",
-            "Dolma kalem."
-          ],
-          "answer": "MÜREKKEP"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Yiğitlik; insanlık.",
-          "hints": [
-            "Erdem.",
-            "Mertlik."
-          ],
-          "answer": "MÜRÜVVET"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Teşekkür borçlu.",
-          "hints": [
-            "Gönül borcu.",
-            "Şükran duyan."
-          ],
-          "answer": "MİNNETTAR"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Anlaşma; uygunluk.",
-          "hints": [
-            "İki tarafın uzlaşması.",
-            "Uzlaşma."
-          ],
-          "answer": "MUTABAKAT"
+          "answer": "FERAGAT"
         },
         {
           "category": "Gezi",
-          "clue": "Resimli, zarfsız gönderilen kart.",
+          "clue": "Yurt dışına çıkarken kimlik yerine geçen resmî belgeyi anlatan; vizenin sayfalarına basıldığı belge.",
           "hints": [
-            "Tatil selamı.",
-            "Pul yapıştırılır."
+            "Vize bunun sayfalarına basılır.",
+            "Bordosu, yeşili, grisi var."
           ],
-          "answer": "KARTPOSTAL"
+          "answer": "PASAPORT"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Bir kuruma başvurmak, bir isteği resmî yolla iletmek amacıyla yapılan girişimi anlatan kelime.",
+          "hints": [
+            "Resmî dilekçe.",
+            "Bir yere başvurmak."
+          ],
+          "answer": "MÜRACAAT"
+        },
+        {
+          "category": "Doğa",
+          "clue": "Çiçeğini güneşe doğru çeviren, çekirdeği çerez olarak yenen bitkiyi anlatan; Van Gogh’un tablolarına konu olan ayçiçeği.",
+          "hints": [
+            "Van Gogh'un ünlü tablolarına konu oldu.",
+            "Bir başka adı da ayçiçeğidir."
+          ],
+          "answer": "GÜNEBAKAN"
         },
         {
           "category": "Kültür",
-          "clue": "Biriktirilmiş nesneler bütünü.",
+          "clue": "İnsanların şehirlerde birlikte yaşamasıyla oluşan kültür, bilim, sanat ve düzen birikimini anlatan; “uygarlık” karşılığı kelime.",
           "hints": [
-            "Pul, kart, para.",
-            "Biriktirme merakı."
+            "İnsanlığın ilerleme düzeyi.",
+            "Şehir hayatının getirdiği düzen."
           ],
-          "answer": "KOLEKSİYON"
+          "answer": "MEDENİYET"
+        },
+        {
+          "category": "Sanat",
+          "clue": "Deklanşöre basmayı meslek edinmiş kişiyi anlatan; düğünlerde ve mezuniyetlerde “gülümseyin!” diyen kişi.",
+          "hints": [
+            "Vesikalık için ona gideriz.",
+            "\"Gülümseyin!\" diyen meslek sahibi."
+          ],
+          "answer": "FOTOĞRAFÇI"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Yapılan bir iyilik karşısında minnet duyan, teşekkür eden; “şükran” kökünden gelen kelime.",
+          "hints": [
+            "Gönül borçlusu.",
+            "Şükran duyan."
+          ],
+          "answer": "MÜTEŞEKKİR"
         }
       ]
     },
@@ -555,44 +555,53 @@ window.KELIME_SAHNESI = {
       "creator": "Claude",
       "questions": [
         {
-          "category": "Kavram",
-          "clue": "Terbiye; utanma.",
+          "category": "Günlük",
+          "clue": "Düşmanı ya da avı ansızın yakalamak için gizlenilen yeri anlatan; “... kurmak” deyimiyle de kullanılan kelime.",
           "hints": [
-            "Toplum içinde utanılacak şeyden kaçınma.",
-            "Hayâ."
+            "Avcı da asker de kurar.",
+            "\"… kurmak\" deyimiyle kullanılır."
           ],
-          "answer": "EDEP"
+          "answer": "PUSU"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Divan edebiyatında sevgilinin yüzünde en çok övülen, güzelliğin kaynağı sayılan organın; günlük dildeki gözün eski adı.",
+          "hints": [
+            "Gören organ.",
+            "Divan şiirinde sevgilinin gözü."
+          ],
+          "answer": "DİDE"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Olayları ve kişileri geniş bir kurgu içinde anlatan uzun edebî eseri anlatan; hikâyenin daha kapsamlı biçimi.",
+          "hints": [
+            "Suç ve Ceza da Sefiller de bu türde.",
+            "Hikâyenin uzun hâli gibi düşünün; yazanına \"…cı\" denir."
+          ],
+          "answer": "ROMAN"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Söz, bakış ya da tılsımlı bir nesneyle etki altına almayı anlatan; “büyü” ve “sihir” kelimelerinin eski karşılığı.",
+          "hints": [
+            "Büyülü söz.",
+            "Sihirli hâl."
+          ],
+          "answer": "EFSUN"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Günleri, haftaları ve ayları sırasıyla gösteren cetvel ya da kitapçığı anlatan; duvara asılanın yaprakları her gün koparılır.",
+          "hints": [
+            "Duvara asılanın yaprakları her gün koparılır.",
+            "Miladisi de var, hicrisi de."
+          ],
+          "answer": "TAKVİM"
         },
         {
           "category": "Kavram",
-          "clue": "İstek; gerçekleşmesi beklenen.",
-          "hints": [
-            "Umutla arzu arası.",
-            "Bir şeyi elde etme hevesi."
-          ],
-          "answer": "EMEL"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Eski dilde kurtuluş.",
-          "hints": [
-            "Zor durumdan çıkma.",
-            "Kurtulma."
-          ],
-          "answer": "HALAS"
-        },
-        {
-          "category": "Sanat",
-          "clue": "Eski dilde süs; güzel görünüş.",
-          "hints": [
-            "Süsleme.",
-            "Yazı ve tezhip sanatı."
-          ],
-          "answer": "HİLYE"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Özlem.",
+          "clue": "Bir kişiye, yere ya da geçmiş günlere duyulan güçlü özlemi anlatan; ayrılık acısıyla birlikte kullanılan kelime.",
           "hints": [
             "Gurbet acısı.",
             "Birine duyulan özlem."
@@ -600,35 +609,35 @@ window.KELIME_SAHNESI = {
           "answer": "HASRET"
         },
         {
-          "category": "Kavram",
-          "clue": "Bilgelik; derin anlayış.",
+          "category": "Ev",
+          "clue": "Giyilip kirlendikten sonra yıkanan giysilerin genel adını anlatan; makinesi, ipi ve mandalı olan ev işi.",
           "hints": [
-            "Bilge olma.",
-            "Sorgulanamaz bilgelik."
+            "Makinesi de var, ipi de, mandalı da.",
+            "Gizli kalması gereken şeyler ortaya çıkınca \"kirli …lar döküldü\" deriz."
           ],
-          "answer": "HİKMET"
-        },
-        {
-          "category": "Sanat",
-          "clue": "Görkem, gösteriş.",
-          "hints": [
-            "Sarayların hâli.",
-            "Muhteşemlik."
-          ],
-          "answer": "İHTİŞAM"
+          "answer": "ÇAMAŞIR"
         },
         {
           "category": "Kavram",
-          "clue": "Ayrıcalık.",
+          "clue": "Olayların iç yüzünü çabuk kavrama, doğru sezme ve isabetli yargıda bulunma yeteneğini anlatan; “anlayış” ve “zekâ” ile ilişkili kelime.",
           "hints": [
-            "Başkalarına tanınmayan hak.",
-            "Seçkinlik."
+            "Zeki olma.",
+            "İnce kavrayış."
           ],
-          "answer": "İMTİYAZ"
+          "answer": "FERASET"
+        },
+        {
+          "category": "Müzik",
+          "clue": "Bir şefin yönetiminde birlikte çalan müzisyenler topluluğunu anlatan; senfonisi ve oda müziği yapan küçüğü olan topluluk.",
+          "hints": [
+            "Şefin elinde baton vardır.",
+            "Senfonisi de var, oda müziği yapan küçüğü de."
+          ],
+          "answer": "ORKESTRA"
         },
         {
           "category": "Kavram",
-          "clue": "Seçkin; istisna.",
+          "clue": "Kuralın dışında kalan, benzerleri arasından seçilen, olağanüstü nitelik taşıyan; “istisna” anlamına gelen kelime.",
           "hints": [
             "Herkes gibi olmayan.",
             "Kuralın dışında."
@@ -636,49 +645,40 @@ window.KELIME_SAHNESI = {
           "answer": "MÜSTESNA"
         },
         {
-          "category": "Kavram",
-          "clue": "Alçakgönüllü.",
+          "category": "Eğitim",
+          "clue": "Ucu körelen yazı aracını yeniden sivrilten küçük aracı anlatan; okul çantalarının vazgeçilmez parçası.",
           "hints": [
-            "Burnu yere yakın.",
-            "Tevazu sahibi."
+            "Okul çantalarının küçük ama vazgeçilmez parçası.",
+            "İçine sokup çevirirsiniz, talaşı içinde kalır."
           ],
-          "answer": "MÜTEVAZI"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Yüklenici; taahhüt eden.",
-          "hints": [
-            "İnşaatı alan.",
-            "Sözleşmeyle iş üstlenen."
-          ],
-          "answer": "MÜTEAHHİT"
+          "answer": "KALEMTRAŞ"
         },
         {
           "category": "Kavram",
-          "clue": "Karşı çıkma; aykırı görüş.",
+          "clue": "Düşüncelerde ve davranışlarda yapmacıklığa yer vermeyen, içten ve doğal olma hâlini anlatan kelime.",
           "hints": [
-            "İktidarın karşısı.",
-            "Muhalif olma."
+            "Yapmacıksız dostluk.",
+            "Senli benli olmak."
           ],
-          "answer": "MUHALEFET"
+          "answer": "SAMİMİYET"
+        },
+        {
+          "category": "Tarih",
+          "clue": "Egemenliğin halka ait olduğu, yöneticilerin seçimle belirlendiği yönetim biçimini anlatan; 29 Ekim 1923’te ilan edilen rejim.",
+          "hints": [
+            "29 Ekim 1923'te ilan edildi.",
+            "Atatürk Gençliğe Hitabe'de bunu gençliğe emanet eder."
+          ],
+          "answer": "CUMHURİYET"
         },
         {
           "category": "Kavram",
-          "clue": "Yazgı; alın yazısı.",
+          "clue": "Olayları ve varlığı derinlemesine düşünen, fikir üreten kişiyi anlatan; “düşünür” karşılığı kelime.",
           "hints": [
-            "Kader.",
-            "Değiştirilemez sanılan."
+            "Fikir adamı.",
+            "Filozof."
           ],
-          "answer": "MUKADDERAT"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Kibirli; büyüklük taslayan.",
-          "hints": [
-            "Burnu Kafdağı’nda.",
-            "Tevazuun zıddı."
-          ],
-          "answer": "MÜTEKEBBİR"
+          "answer": "MÜTEFEKKİR"
         }
       ]
     },
@@ -689,149 +689,16 @@ window.KELIME_SAHNESI = {
       "questions": [
         {
           "category": "Kavram",
-          "clue": "Bir amaç uğruna gözden çıkarma.",
+          "clue": "Bir şeyi elde etmeye yönelik güçlü isteği anlatan; “dilek” ile “tutku” arasında duran, kadın adı olarak da kullanılan kelime.",
           "hints": [
-            "Kurban.",
-            "Canını vermek."
+            "Dilek ile tutku arasında bir kelime.",
+            "Kadın adı olarak da çok kullanılır."
           ],
-          "answer": "FEDA"
+          "answer": "ARZU"
         },
         {
           "category": "Kavram",
-          "clue": "Eski dilde güzellik.",
-          "hints": [
-            "Güzel yazı sanatının adında geçer.",
-            "Güzellik."
-          ],
-          "answer": "HÜSN"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Bilgelik; anlayış.",
-          "hints": [
-            "Marifet.",
-            "İnce bilgi."
-          ],
-          "answer": "İRFAN"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Eski, öncesiz.",
-          "hints": [
-            "Ezelî.",
-            "Çok eski dost."
-          ],
-          "answer": "KADİM"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Saygı.",
-          "hints": [
-            "Büyüklere gösterilir.",
-            "İzzet ve ikram."
-          ],
-          "answer": "HÜRMET"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Karşı çıkma; kabul etmeme.",
-          "hints": [
-            "Mahkemede karara karşı çıkma.",
-            "Ret."
-          ],
-          "answer": "İTİRAZ"
-        },
-        {
-          "category": "Edebiyat",
-          "clue": "Erenlerin gösterdiği olağanüstü hâl.",
-          "hints": [
-            "Mucize gibi.",
-            "Evliyanın gösterdiği."
-          ],
-          "answer": "KERAMET"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Üstünlük, ayrıcalık.",
-          "hints": [
-            "Fazilet.",
-            "Başkalarından iyi olma."
-          ],
-          "answer": "MEZİYET"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Bağımsız; kendi başına.",
-          "hints": [
-            "Ayrı bir yapı.",
-            "Özerk."
-          ],
-          "answer": "MÜSTAKİL"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Görkemli, büyüleyici.",
-          "hints": [
-            "İhtişamlı.",
-            "Göz alıcı."
-          ],
-          "answer": "MUHTEŞEM"
-        },
-        {
-          "category": "Tarih",
-          "clue": "Çocuk eğitmeni; dadı.",
-          "hints": [
-            "Evde eğitim veren.",
-            "Evlat terbiye eden."
-          ],
-          "answer": "MÜREBBİYE"
-        },
-        {
-          "category": "Eğitim",
-          "clue": "İmla işaretlerini kullanma kuralları.",
-          "hints": [
-            "Virgül, nokta, soru işareti.",
-            "İmla."
-          ],
-          "answer": "NOKTALAMA"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Girişimci; atılım yapan.",
-          "hints": [
-            "İş kuran.",
-            "Cesur girişim."
-          ],
-          "answer": "MÜTEŞEBBİS"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Teşekkür eden; minnettar.",
-          "hints": [
-            "Gönül borçlusu.",
-            "Şükran duyan."
-          ],
-          "answer": "MÜTEŞEKKİR"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "title": "Bölüm 7",
-      "creator": "Claude",
-      "questions": [
-        {
-          "category": "Edebiyat",
-          "clue": "Divan şiirinde dünya nimetlerine aldırmayan tip.",
-          "hints": [
-            "Zahide karşıt.",
-            "Meyhane müdavimi."
-          ],
-          "answer": "RİND"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Eski dilde geçmiş.",
+          "clue": "Yaşanmış olayların, geride kalan günlerin; gelecek zamanın karşıtı olan zaman diliminin eski dildeki adı.",
           "hints": [
             "Anıların zamanı.",
             "Ati’nin zıddı."
@@ -840,106 +707,106 @@ window.KELIME_SAHNESI = {
         },
         {
           "category": "Kavram",
-          "clue": "Olgun, yetkin.",
+          "clue": "Bilinmeyen bir şeyi öğrenme ve anlama isteğini anlatan; “kediyi öldürür” diye şakası yapılan duygu.",
           "hints": [
-            "Kemale ermek.",
-            "Eksiksiz."
+            "Kediyi öldürdüğü söylenir.",
+            "Endişelenen birini \"… etme\" diye teselli ederiz."
           ],
-          "answer": "KAMİL"
+          "answer": "MERAK"
         },
         {
           "category": "Kavram",
-          "clue": "Eski dilde büyük.",
+          "clue": "Bir topluluğun ya da kişinin düşüncelerini, fikirlerini ve zihinsel hâlini anlatan; “halkın ...ı” diye kullanılan çoğul kelime.",
           "hints": [
-            "Allahuekber’de geçer.",
-            "Küçüğün zıddı."
+            "Halkın fikirleri.",
+            "Fikirler."
           ],
-          "answer": "KEBİR"
+          "answer": "EFKÂR"
+        },
+        {
+          "category": "Tarih",
+          "clue": "Ceza olarak bir kimseyi zorla başka bir yere göndermeyi anlatan; bitkilerde yeni çıkan filize de verilen ad.",
+          "hints": [
+            "Namık Kemal Magosa'ya bu şekilde gönderilmişti.",
+            "Bitkilerde yeni çıkan filize de bu ad verilir."
+          ],
+          "answer": "SÜRGÜN"
         },
         {
           "category": "Kavram",
-          "clue": "Eski dilde kavram.",
+          "clue": "Bilgece düşünme, olayların iç yüzünü kavrama ve doğru sonuca varma yeteneğini anlatan; “sorgulanamaz ...” diye de söylenir.",
           "hints": [
-            "Manadan doğan.",
-            "Anlam."
+            "Bilge olma.",
+            "Sorgulanamaz bilgelik."
           ],
-          "answer": "MEFHUM"
+          "answer": "HİKMET"
+        },
+        {
+          "category": "Mutfak",
+          "clue": "Dikenli bir kabuk içinde yetişen, kışın közde pişirilerek yenen meyveyi anlatan; Bursa’nın şekerlisi meşhur olan yemiş.",
+          "hints": [
+            "Bursa'nın şekerlisi meşhurdur.",
+            "Kış akşamları sokakta \"kebap\" diye satılır."
+          ],
+          "answer": "KESTANE"
         },
         {
           "category": "Kavram",
-          "clue": "Ölçüt; sınama taşı.",
+          "clue": "Duyularla görülenin ötesinde, bir şeyin gerçekten olduğu gibi olması; “gerçek” ve “doğru” karşılığı kullanılan kelime.",
           "hints": [
-            "Altın ayarı.",
-            "Doğruluk ölçüsü."
+            "Yalanın zıddı.",
+            "Gerçeğin ta kendisi."
           ],
-          "answer": "MİHENK"
+          "answer": "HAKİKAT"
+        },
+        {
+          "category": "Doğa",
+          "clue": "Duvarlara, ağaçlara tutunup sarılarak tırmanan bitkiyi anlatan; birbirinden ayrılmayan sevgililer için benzetilen bitki.",
+          "hints": [
+            "Eski binaların duvarlarını yemyeşil kaplar.",
+            "Birbirinden ayrılmayan sevgililere \"… gibi sarılmışlar\" deriz."
+          ],
+          "answer": "SARMAŞIK"
         },
         {
           "category": "Kavram",
-          "clue": "İki yüzlü davranma; denge.",
+          "clue": "Kendi değerini olduğundan büyük göstermeyen, alçakgönüllü davranan; tevazu sahibi kişiyi anlatan kelime.",
           "hints": [
-            "Görünüşte anlaşma.",
-            "Siyasi denge."
+            "Burnu yere yakın.",
+            "Tevazu sahibi."
           ],
-          "answer": "MUVAZAA"
+          "answer": "MÜTEVAZI"
         },
         {
-          "category": "Günlük",
-          "clue": "Görüşme; iş görüşmesi.",
+          "category": "Bilim",
+          "clue": "Çıplak gözle görülemeyen küçük cisimleri büyüterek gösteren aleti anlatan; biyoloji laboratuvarında lam ve lamelle kullanılan cihaz.",
           "hints": [
-            "İşe alım.",
-            "Adayla yüz yüze görüşme."
+            "Biyoloji laboratuvarında lam ve lamelle kullanılır.",
+            "Mikroplar ilk kez bununla görüldü."
           ],
-          "answer": "MÜLAKAT"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Saygıdeğer.",
-          "hints": [
-            "Hürmete layık.",
-            "Pek sayın."
-          ],
-          "answer": "MUHTEREM"
-        },
-        {
-          "category": "Spor",
-          "clue": "Güreşçi; güçlü kuvvetli.",
-          "hints": [
-            "Yağlı güreş.",
-            "Kırkpınar."
-          ],
-          "answer": "PEHLİVAN"
+          "answer": "MİKROSKOP"
         },
         {
           "category": "Kavram",
-          "clue": "Orantılı; uygun.",
+          "clue": "Kendisine yapılan bir iyilikten dolayı gönül borcu duyan; “teşekkür borçlu” anlamına gelen kelime.",
           "hints": [
-            "Birbirine denk.",
-            "Ahenkli."
+            "Gönül borcu.",
+            "Şükran duyan."
           ],
-          "answer": "MÜTENASİP"
+          "answer": "MİNNETTAR"
         },
         {
-          "category": "Günlük",
-          "clue": "Coşkulu toplu gösteri.",
+          "category": "Teknoloji",
+          "clue": "Ses ve görüntü yayınlarını alıp ekranda gösteren aleti anlatan; kumandası hep kaybolan, oturma odasının köşesindeki cihaz.",
           "hints": [
-            "Taraftar coşkusu.",
-            "Alkış, slogan."
+            "Kumandası hep kaybolur.",
+            "Şu an bu yarışmayı izlediğiniz alet."
           ],
-          "answer": "TEZAHÜRAT"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Düşünür.",
-          "hints": [
-            "Fikir adamı.",
-            "Filozof."
-          ],
-          "answer": "MÜTEFEKKİR"
+          "answer": "TELEVİZYON"
         },
         {
           "category": "Kavram",
-          "clue": "Alışılmışın çok üstü.",
+          "clue": "Alışılmışın, sıradan olanın çok üstünde bulunan; doğa yasalarıyla açıklanamayan durumlar için de kullanılan kelime.",
           "hints": [
             "Sıra dışı.",
             "Doğaüstü değil."
@@ -949,13 +816,22 @@ window.KELIME_SAHNESI = {
       ]
     },
     {
-      "id": 8,
-      "title": "Bölüm 8",
+      "id": 7,
+      "title": "Bölüm 7",
       "creator": "Claude",
       "questions": [
         {
+          "category": "Doğa",
+          "clue": "Tohumdan yetiştirilip başka bir yere dikilmek üzere sökülen, körpe ve küçük bitkiyi anlatan sözcük.",
+          "hints": [
+            "Domates, biber bahçeye böyle dikilir.",
+            "Fidanın küçük kardeşi gibi düşünün."
+          ],
+          "answer": "FİDE"
+        },
+        {
           "category": "Müzik",
-          "clue": "Eski dilde ses, ezgi.",
+          "clue": "Klasik Türk müziğinde bir makamın adı olmasının yanında, genel olarak ses, nağme ve ahenk anlamlarında da kullanılan eski kelime.",
           "hints": [
             "Bir makam adı.",
             "Ney’in sesi."
@@ -963,98 +839,89 @@ window.KELIME_SAHNESI = {
           "answer": "NEVA"
         },
         {
-          "category": "Kavram",
-          "clue": "Sözünde durma; bağlılık.",
+          "category": "Kültür",
+          "clue": "Evlenecek kızın yeni evi için hazırladığı eşyayı anlatan; sandığa konulan, düğünden önce serilen hazırlık.",
           "hints": [
-            "Ahde sadakat.",
-            "Sevenin bağlılığı."
+            "Sandığa konur, bohçalara sarılır.",
+            "Düğünden önce \"… sermek\" âdettir."
           ],
-          "answer": "VEFA"
+          "answer": "ÇEYİZ"
         },
         {
           "category": "Kavram",
-          "clue": "Gizli anlam; simge.",
+          "clue": "Bir şeyin doğruluğundan emin olamama, kuşkuya düşme hâlini anlatan; bugün daha çok “kuşku” karşılığıyla bilinen eski sözcük.",
           "hints": [
-            "Şifre gibi.",
-            "Remiz."
+            "Kuşku.",
+            "İçe düşen kuşku."
           ],
-          "answer": "RUMUZ"
+          "answer": "GÜMAN"
+        },
+        {
+          "category": "Doğa",
+          "clue": "Dağ içinde ya da yer altında oluşmuş doğal kovuğu anlatan; içinde sarkıt ve dikit oluşan yer.",
+          "hints": [
+            "İçinde sarkıt ve dikit oluşur.",
+            "İlk insanlar duvarlarına resim çizmiştir; Platon'un da bir alegorisi var."
+          ],
+          "answer": "MAĞARA"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Değerli metallerin ayarını anlamak için üzerine sürtüldüğü taş; mecazen bir şeyin değerini sınayan ölçüt.",
+          "hints": [
+            "Altın ayarı.",
+            "Doğruluk ölçüsü."
+          ],
+          "answer": "MİHENK"
+        },
+        {
+          "category": "Teknoloji",
+          "clue": "Dönerek gemiyi ya da uçağı ileri iten kanatlı parçayı anlatan; helikopterin tepesinde görülen düzenek.",
+          "hints": [
+            "Helikopterin tepesinde de bunu görürsünüz.",
+            "Birinin etrafında dört dönene \"… gibi dönüyor\" deriz."
+          ],
+          "answer": "PERVANE"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Bir kişiyi ya da şeyi başkalarından ayıran üstün nitelik, fazilet ve ayrıcalık; “üstünlük” anlamında kullanılan kelime.",
+          "hints": [
+            "Fazilet.",
+            "Başkalarından iyi olma."
+          ],
+          "answer": "MEZİYET"
+        },
+        {
+          "category": "Bilim",
+          "clue": "Uzaktaki gök cisimlerini büyüterek gösteren optik aleti anlatan; gözlemevlerinin kubbesinde duran cihaz.",
+          "hints": [
+            "Gözlemevlerinin kubbesinde durur.",
+            "Hubble uzayda dolaşan en ünlülerinden biri."
+          ],
+          "answer": "TELESKOP"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Görkemi, büyüklüğü ve ihtişamıyla hayranlık uyandıran; “göz alıcı” ve “büyüleyici” anlamlarında kullanılan kelime.",
+          "hints": [
+            "İhtişamlı.",
+            "Göz alıcı."
+          ],
+          "answer": "MUHTEŞEM"
         },
         {
           "category": "Sanat",
-          "clue": "Gösteriş; parıltı.",
+          "clue": "Renk kullanılmadan, yalnızca grafitle çizilen resmi anlatan; resim derslerinin ilk tekniği.",
           "hints": [
-            "Görkem.",
-            "Işıltı."
+            "Gölgelendirme bu tekniğin can damarıdır.",
+            "Resim derslerinin ilk tekniği; adının yarısı \"kara\"."
           ],
-          "answer": "ŞAŞAA"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Zorluk; güçlük.",
-          "hints": [
-            "Zor beğenen.",
-            "Çözülmesi zor."
-          ],
-          "answer": "MÜŞKÜL"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Tiksinme; kin.",
-          "hints": [
-            "Sevginin zıddı.",
-            "İğrenme."
-          ],
-          "answer": "NEFRET"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Üzüntü; esef.",
-          "hints": [
-            "Acıma duymak.",
-            "İçin sızlaması."
-          ],
-          "answer": "TEESSÜR"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Gönül alıcı güzel söz; övgü.",
-          "hints": [
-            "Birine hoş söz söylemek.",
-            "Övgü."
-          ],
-          "answer": "İLTİFAT"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Sahtekâr; usta görünen dolandırıcı.",
-          "hints": [
-            "Piyango satan.",
-            "Hilebaz."
-          ],
-          "answer": "ŞARLATAN"
-        },
-        {
-          "category": "Günlük",
-          "clue": "Minnet sunma.",
-          "hints": [
-            "Sağ ol demek.",
-            "Şükran ifadesi."
-          ],
-          "answer": "TEŞEKKÜR"
-        },
-        {
-          "category": "Kavram",
-          "clue": "Kimsesizlik.",
-          "hints": [
-            "Tek başına olma.",
-            "Issızlık."
-          ],
-          "answer": "YALNIZLIK"
+          "answer": "KARAKALEM"
         },
         {
           "category": "Tarih",
-          "clue": "Halkın yönetimi.",
+          "clue": "Egemenliğin halka ait olduğu, yöneticilerin seçimle belirlendiği yönetim biçimini anlatan; “halk yönetimi” karşılığı kelime.",
           "hints": [
             "Seçim.",
             "Çoğunluk yönetimi."
@@ -1062,22 +929,155 @@ window.KELIME_SAHNESI = {
           "answer": "DEMOKRASİ"
         },
         {
+          "category": "Tarih",
+          "clue": "Atatürk’ün son günlerini geçirdiği, Beşiktaş’taki sarayı anlatan; saatleri 9’u 5 geçen yapı.",
+          "hints": [
+            "Saatleri 9'u 5 geçeyi gösterir.",
+            "Adı, deniz doldurularak yapılan bir bahçeden gelir."
+          ],
+          "answer": "DOLMABAHÇE"
+        },
+        {
           "category": "Kavram",
-          "clue": "Üzerine düşeni yapma.",
+          "clue": "Kişinin üzerine düşen görevi yerine getirmesi ve yaptıklarının sonucunu üstlenmesi durumunu anlatan kelime.",
           "hints": [
             "Sonuçları üstlenme.",
             "Mesuliyet."
           ],
           "answer": "SORUMLULUK"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Bölüm 8",
+      "creator": "Claude",
+      "questions": [
+        {
+          "category": "Hayvanlar",
+          "clue": "Atın ve erkek aslanın boynunda bulunan uzun, gür kılları anlatan; yarış atlarında örülen süs.",
+          "hints": [
+            "Erkek aslanı dişisinden ayıran özellik.",
+            "Rüzgârda dalgalanır; yarış atlarında örülür de."
+          ],
+          "answer": "YELE"
+        },
+        {
+          "category": "Edebiyat",
+          "clue": "Divan şiirinde dünya nimetlerine ve kurallara aldırmayan, meyhaneyi mesken tutan; zahidin karşıtı olarak çizilen tip.",
+          "hints": [
+            "Zahide karşıt.",
+            "Meyhane müdavimi."
+          ],
+          "answer": "RİND"
+        },
+        {
+          "category": "Mutfak",
+          "clue": "Kurusu da yenen, içi minik çekirdeklerle dolu tatlı meyveyi anlatan; Aydın’ın kurusuyla ünlü meyve.",
+          "hints": [
+            "Aydın'ın kurusu meşhurdur.",
+            "Değersiz şey için \"… çekirdeğini doldurmaz\" deriz."
+          ],
+          "answer": "İNCİR"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Bilgiyi sadece ezberlemekle kalmayıp onu anlayış ve görgüyle birleştiren; olgunluk ve bilgelik anlamı taşıyan kelime.",
+          "hints": [
+            "Marifet.",
+            "İnce bilgi."
+          ],
+          "answer": "İRFAN"
+        },
+        {
+          "category": "Kavram",
+          "clue": "İnsanın kendi davranışlarını iyi ya da kötü diye yargılayan iç sesi anlatan; “kanaati” ile hukukta da kullanılan kelime.",
+          "hints": [
+            "Kötülük yapanı bunun azabı rahatsız eder.",
+            "Hâkimler \"… kanaati\" ile karar verir."
+          ],
+          "answer": "VİCDAN"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Çözülmesi, aşılması zor olan bir işi, sıkıntılı durumu anlatan; günlük dilde “zorluk” karşılığı kullanılan kelime.",
+          "hints": [
+            "Zor beğenen.",
+            "Çözülmesi zor."
+          ],
+          "answer": "MÜŞKÜL"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Kilidi açıp kapamaya yarayan dişli küçük aracı anlatan; bir sorunun çözümünü açan söze de “... kelime” denir.",
+          "hints": [
+            "Çilingir bunu kopyalar.",
+            "Bir sorunun çözümünü açan söze \"… kelime\" deriz."
+          ],
+          "answer": "ANAHTAR"
+        },
+        {
+          "category": "Kavram",
+          "clue": "Bir olay karşısında duyulan üzüntüyü, acıma ve esef duygusunu anlatan; “üzülmek” fiiliyle aynı kökten gelen kelime.",
+          "hints": [
+            "Acıma duymak.",
+            "İçin sızlaması."
+          ],
+          "answer": "TEESSÜR"
+        },
+        {
+          "category": "Mutfak",
+          "clue": "Kakao, şeker ve kakao yağından yapılan tatlı yiyeceği anlatan; sütlüsü ve bitteri olan atıştırmalık.",
+          "hints": [
+            "Sütlüsü de var, bitteri de.",
+            "Bayramda kolonyayla birlikte ikram edilir."
+          ],
+          "answer": "ÇİKOLATA"
+        },
+        {
+          "category": "Günlük",
+          "clue": "Bir iyiliğe ya da yardıma karşı duyulan minneti sözle dile getirme; “sağ ol” demenin resmî karşılığı.",
+          "hints": [
+            "Sağ ol demek.",
+            "Şükran ifadesi."
+          ],
+          "answer": "TEŞEKKÜR"
         },
         {
           "category": "Bilim",
-          "clue": "Sıcaklık ölçer.",
+          "clue": "Eski uygarlıkların kalıntılarını kazı yoluyla ortaya çıkarıp inceleyen bilimi anlatan; Göbeklitepe’nin gözdesi olduğu alan.",
           "hints": [
-            "Ateş ölçer.",
-            "Cıvalı olanı vardı."
+            "Göbeklitepe son yılların gözdesi.",
+            "Toprağı fırçayla temizleyen kazı ekiplerini düşünün."
+          ],
+          "answer": "ARKEOLOJİ"
+        },
+        {
+          "category": "Kavram",
+          "clue": "İnsanın çevresinden kopmuş, kimsesiz ve tek başına kalmış olma durumunu anlatan; “issızlık”la yakın anlamlı kelime.",
+          "hints": [
+            "Tek başına olma.",
+            "Issızlık."
+          ],
+          "answer": "YALNIZLIK"
+        },
+        {
+          "category": "Bilim",
+          "clue": "Sıcaklığı ölçmeye yarayan aleti anlatan; ateşimiz çıkınca koltuk altına konan, eski modellerinde cıva bulunan cihaz.",
+          "hints": [
+            "Ateşimiz çıkınca koltuk altına konur.",
+            "Eskilerinin içinde cıva vardı."
           ],
           "answer": "TERMOMETRE"
+        },
+        {
+          "category": "Kültür",
+          "clue": "Pul, kart, sanat eseri ya da benzeri nesnelerin belirli bir tema etrafında bir araya getirilmesiyle oluşan birikim.",
+          "hints": [
+            "Pul, kart, para.",
+            "Biriktirme merakı."
+          ],
+          "answer": "KOLEKSİYON"
         }
       ]
     }

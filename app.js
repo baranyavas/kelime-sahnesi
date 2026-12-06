@@ -18,7 +18,7 @@
   const POINTS_PER_LETTER = CFG.pointsPerLetter;
   const MAX_SCORE = EPISODES[0].questions.reduce((sum, q) => sum + q.answer.length * POINTS_PER_LETTER, 0);
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ASSET_VERSION = "20261205-2";
+  const ASSET_VERSION = "20261206-1";
 
   const STORAGE = {
     name: "kelimeSahnesi.name.v1",

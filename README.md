@@ -9,7 +9,8 @@
 - **4:00** ana süre, **30 sn** cevap süresi
 - Harf başına **100 puan**; bölüm maksimumu **9.800**
 - 1–3 **DeepSeek**, 4–8 **Claude** etiketli setler
-- Soru bankası zorluk için yenilendi: kısa ve sert ipuçları, eski/edebî Türkçe kelimeler
+- Dengeli zorluk: her uzunlukta bir tanıdık/orta, bir daha zor kelime
+- Uzun ve açıklayıcı soru tanımları; eski Türkçe kelimeler var ama tamamı değil
 - Her soruda **iki kademeli sunucu ipucu** var; puanı etkilemez
 
 ## Kurallar
