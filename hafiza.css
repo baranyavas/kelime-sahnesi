@@ -1,0 +1,399 @@
+/* =========================================================
+   HAFIZA OYUNU — 20'de 20
+   ========================================================= */
+
+.memory-body {
+  min-height: 100vh;
+}
+
+.memory-body .site-header {
+  padding-bottom: 6px;
+}
+
+.memory-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(calc(100% - 28px), 760px);
+  margin: 0 auto;
+  padding: 14px 0 34px;
+}
+
+.memory-head {
+  max-width: 560px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.memory-head .section-kicker {
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.memory-title {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 8vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.memory-title span {
+  color: var(--gold);
+}
+
+.memory-lead {
+  max-width: 480px;
+  margin: 11px auto 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.memory-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ---------- Skor / süre çubuğu ---------- */
+
+.mem-hud {
+  position: sticky;
+  top: 10px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 360px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(7, 31, 59, 0.94);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mem-stat {
+  min-width: 0;
+  padding: 8px 6px;
+  text-align: center;
+  border-radius: 8px;
+  background: #0b3157;
+}
+
+.mem-stat span {
+  display: block;
+  color: var(--muted-2);
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.mem-stat strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#memTime {
+  color: var(--gold-bright);
+}
+
+#memMistakes {
+  color: var(--cream-soft);
+}
+
+/* ---------- Kontrol paneli ---------- */
+
+.mem-controls {
+  width: min(100%, 360px);
+  margin: 12px 0;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-solid);
+  text-align: center;
+}
+
+.mem-help {
+  margin: 0 0 11px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.mem-help--strong {
+  margin-bottom: 0;
+  color: var(--cream-soft);
+  font-weight: 700;
+}
+
+.mem-duration {
+  display: inline-flex;
+  gap: 3px;
+  margin: 0 0 11px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #082846;
+}
+
+.mem-pill {
+  min-width: 70px;
+  padding: 8px 15px;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.mem-pill:hover {
+  color: var(--cream);
+}
+
+.mem-pill.is-active {
+  color: #0b2b4a;
+  background: var(--gold);
+}
+
+.mem-main-btn {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 auto;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mem-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+
+.mem-result strong {
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.mem-result span {
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.mem-result b {
+  color: var(--cream-soft);
+  font-weight: 800;
+}
+
+.mem-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mem-actions .btn {
+  min-height: 44px;
+  padding: 0 17px;
+  font-size: 0.64rem;
+}
+
+/* ---------- Tahta ---------- */
+
+.mem-board-frame {
+  width: min(100%, 360px);
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+
+.mem-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  touch-action: manipulation;
+}
+
+.mem-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(251, 245, 232, 0.13);
+  border-radius: 5px;
+  background: #082846;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.mem-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.mem-cell::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(184, 202, 220, 0.24);
+}
+
+.mem-cell.is-marked {
+  border-color: #a9edc1;
+  background: #55c481;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.mem-cell.is-marked::after {
+  content: none;
+}
+
+.mem-board.is-recall .mem-cell:not(:disabled):hover {
+  border-color: var(--gold);
+  background: #0d365d;
+}
+
+.mem-board.is-recall .mem-cell:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.mem-cell.is-found {
+  border-color: #b6f0ca;
+  background: #4fbf7a;
+}
+
+.mem-cell.is-found::after {
+  content: "✓";
+  width: auto;
+  height: auto;
+  color: #062b1a;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: clamp(12px, 2.4vw, 17px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mem-cell.is-wrong {
+  border-color: #ff9a90;
+  background: #b54c43;
+  animation: memWrong 380ms ease;
+}
+
+.mem-cell.is-wrong::after {
+  content: none;
+}
+
+.mem-board.is-won .mem-cell.is-found {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+@keyframes memWrong {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Alt bilgi ---------- */
+
+.memory-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: min(calc(100% - 32px), 760px);
+  margin: 0 auto;
+  padding: 17px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-2);
+  font-size: 0.62rem;
+}
+
+.memory-foot a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.memory-foot a:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .memory-main {
+    padding-top: 6px;
+  }
+
+  .memory-head {
+    margin-bottom: 12px;
+  }
+
+  .memory-lead {
+    margin-top: 8px;
+    font-size: 0.78rem;
+  }
+
+  .mem-hud {
+    top: 6px;
+  }
+
+  .mem-board-frame {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .mem-board {
+    gap: 3px;
+  }
+
+  .mem-cell {
+    border-radius: 4px;
+  }
+
+  .mem-controls {
+    padding: 11px 12px;
+  }
+
+  .mem-help {
+    font-size: 0.7rem;
+  }
+
+  .mem-stat strong {
+    font-size: 1.16rem;
+  }
+}

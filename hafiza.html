@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e335c">
+  <title>Hafıza Oyunu — 20'de 20 | Kelime Sahnesi</title>
+  <meta name="description" content="20 yeşil kareyi 30 saniye ya da 1 dakika aklında tut; kareler kapandıktan sonra hepsini bul. Basit hafıza oyunu.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261220-1">
+  <link rel="stylesheet" href="hafiza.css?v=20261220-1">
+</head>
+<body class="memory-body">
+  <div class="page-atmosphere" aria-hidden="true">
+    <div class="atmosphere-glow"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Kelime Sahnesi ana sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M8 6v20M8 17l9-11M8 17l10 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 9v14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>
+      </span>
+      <span class="brand-type">KELİME <em>SAHNESİ</em></span>
+    </a>
+    <nav class="header-actions" aria-label="Site işlemleri">
+      <a class="header-link" href="index.html" aria-label="Kelime oyununa dön" title="Kelime Oyunu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H6m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Kelime Oyunu</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="memory-main">
+    <div class="memory-head">
+      <p class="section-kicker">Hafıza oyunu</p>
+      <h1 class="memory-title">20'de <span>20</span></h1>
+      <p class="memory-lead">20 yeşil kareyi seçtiğin süre boyunca aklında tut. Kareler kapanınca hepsini bulmaya çalış.</p>
+    </div>
+
+    <section class="memory-stage" aria-label="Hafıza tahtası">
+      <div class="mem-hud" id="memHud">
+        <div class="mem-stat"><span id="memTimeLabel">Süre</span><strong id="memTime">0:30</strong></div>
+        <div class="mem-stat"><span>Bulunan</span><strong id="memFound">0/20</strong></div>
+        <div class="mem-stat"><span>Hata</span><strong id="memMistakes">0</strong></div>
+      </div>
+
+      <div class="mem-controls" id="memControls"></div>
+
+      <div class="mem-board-frame">
+        <div class="mem-board" id="memBoard" role="grid" aria-label="8 sütun, 22 satır hafıza tahtası"></div>
+      </div>
+
+      <p class="sr-only" id="memLive" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="memory-foot">
+    <a href="index.html">← Kelime Oyunu</a>
+    <span>20 yeşil kare · 8 × 22 tahta · 30 sn / 1 dk</span>
+  </footer>
+
+  <script src="hafiza.js?v=20261220-1"></script>
+</body>
+</html>

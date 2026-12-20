@@ -4,6 +4,21 @@
 
 **Canlı site:** https://baranyavas.github.io/kelime-sahnesi/
 
+**Hafıza oyunu:** https://baranyavas.github.io/kelime-sahnesi/hafiza.html
+
+## Hafıza oyunu — 20'de 20
+
+- **8 × 22** dikdörtgen tahta (uzun kenar yukarı doğru), toplam 176 kare
+- Her turda rastgele **20 kare** yeşil olarak açılır
+- Gösterim süresi **30 saniye** ya da **1 dakika** seçilebilir
+- Süre bitince kareler kapanır; yeşil olan 20 kareyi bulmaya çalışırsın
+- Doğru kareler yeşil kalır ve ✓ alır; yanlış kareler kısa süre kırmızı yanar
+- Amaç: **20/20**; sonuçta süre ve hata sayısı gösterilir
+
+Ayarlar `hafiza.js` başındaki `COLS`, `ROWS`, `TARGET` ve `DURATIONS` sabitlerinden değiştirilebilir. Oyunun dosyaları: `hafiza.html`, `hafiza.css`, `hafiza.js`.
+
+## Kelime oyunu
+
 - **15 bölüm**, her bölümde **14 soru**
 - Her bölümde 4–10 harf arasında **ikişer kelime**
 - **4:00** ana süre, **30 sn** cevap süresi
