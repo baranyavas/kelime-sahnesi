@@ -9,7 +9,7 @@
 ## Hafıza oyunu — 20'de 20
 
 - **6 × 20** dikdörtgen tahta (uzun kenar yukarı doğru), toplam 120 kare
-- Her turda rastgele **20 kare** yeşil olarak açılır
+- **Her satırda tam olarak bir yeşil kare** olacak şekilde 20 kare açılır (sütunlara dengeli dağılır)
 - Gösterim süresi **30 saniye** ya da **1 dakika** seçilebilir
 - Süre bitince kareler kapanır; yeşil olan 20 kareyi bulmaya çalışırsın
 - Doğru kareler yeşil kalır ve ✓ alır; yanlış kareler kısa süre kırmızı yanar

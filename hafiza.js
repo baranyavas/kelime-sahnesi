@@ -77,33 +77,25 @@
   }
 
   function chooseMarked() {
+    // Her satırda tam olarak bir yeşil kare olur.
+    // Sütunlar dengeli dağılsın diye kareler 6 sütuna 3-4'er olarak paylaştırılır.
     const marked = new Set();
-    const rowCounts = new Array(ROWS).fill(0);
-    const colCounts = new Array(COLS).fill(0);
-    let attempts = 0;
-
-    while (marked.size < TARGET && attempts < 6000) {
-      attempts += 1;
-      const index = Math.floor(Math.random() * CELL_COUNT);
-      if (marked.has(index)) continue;
-      const row = Math.floor(index / COLS);
-      const col = index % COLS;
-      if (rowCounts[row] >= 2 || colCounts[col] >= 4) continue;
-      marked.add(index);
-      rowCounts[row] += 1;
-      colCounts[col] += 1;
+    const base = Math.floor(TARGET / COLS);
+    const extra = TARGET % COLS;
+    const columnPool = [];
+    for (let col = 0; col < COLS; col += 1) {
+      const count = base + (col < extra ? 1 : 0);
+      for (let k = 0; k < count; k += 1) columnPool.push(col);
     }
 
-    if (marked.size < TARGET) {
-      const remaining = Array.from({ length: CELL_COUNT }, (_, i) => i).filter((i) => !marked.has(i));
-      for (let i = remaining.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
-      }
-      for (const index of remaining) {
-        if (marked.size >= TARGET) break;
-        marked.add(index);
-      }
+    for (let i = columnPool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [columnPool[i], columnPool[j]] = [columnPool[j], columnPool[i]];
+    }
+
+    const rowsToFill = Math.min(ROWS, columnPool.length);
+    for (let row = 0; row < rowsToFill; row += 1) {
+      marked.add(row * COLS + columnPool[row]);
     }
     return marked;
   }
@@ -111,7 +103,7 @@
   function renderControls() {
     if (state.phase === "idle") {
       els.controls.innerHTML = `
-        <p class="mem-help">Önce yeşil kareleri ezberle, sonra hepsini bul.</p>
+        <p class="mem-help">Her satırda bir yeşil var. Önce ezberle, sonra hepsini bul.</p>
         <div class="mem-duration" role="group" aria-label="Gösterim süresi">
           ${DURATIONS.map((value) => `
             <button class="mem-pill ${value === state.duration ? "is-active" : ""}" type="button" data-duration="${value}" aria-pressed="${value === state.duration}">${durationLabel(value)}</button>
