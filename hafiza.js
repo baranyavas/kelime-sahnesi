@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const COLS = 8;
-  const ROWS = 22;
+  const COLS = 6;
+  const ROWS = 20;
   const CELL_COUNT = COLS * ROWS;
   const TARGET = 20;
   const DURATIONS = [30, 60];
